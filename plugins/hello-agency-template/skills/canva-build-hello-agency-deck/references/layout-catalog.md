@@ -21,7 +21,7 @@ Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66
 | 18 | Bold statement plus three numbered principles | guarded | Emphasized statement followed by a three-part argument | Use the same ordinary 40 pt bold statement text box and geometry as page 17. Keep each number circle and text block aligned as one group. Leave the fixed pink/yellow highlight rectangles untouched for manual final placement. |
 | 19–20 | Four cards | safe | Four themes/workstreams | Preserve card padding; title band is 1720 px. |
 | 21–22 | Six-card model | restricted | Six-part framework | Title/body occupy the left column while six cards surround it. Keep wording compact and screenshot. |
-| 23 | Four-part model | guarded | Discover/define/create/deliver | Four mixed-region blocks; never apply whole-element `format_text`. |
+| 23 | Four-part model | guarded | Discover/define/create/deliver | Four mixed-region blocks; never apply whole-element `format_text`. Keep the 1720 px title one line at the hardened 56 pt baseline above the fixed separator; top row anchor is y=319. |
 | 24 | Image/text split with highlighted statement | guarded | Evidence plus key statement | Title width 993 px; highlight word lengths must remain comparable. One hero image. |
 | 25 | Four-part model plus two images | guarded | Process plus supporting visuals | Four mixed-region blocks; preserve two right-side image frames. |
 | 26 | Hero image plus four milestones | guarded | Process, chronology, proof points | Title width 1400 px. Keep milestone anchors at y=220, 446.67, 673.33, 900 and move each circle/number/text group together. |
@@ -29,7 +29,7 @@ Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66
 | 28 | Narrow left text plus wide right image | guarded | Case study/evidence | Title width 512 px. Check headline/body gutter and the right-image column clearance. |
 | 29–31 | Text plus right image/media | guarded | Case study, CTA, media | Title width 848 px. Page 31 has foreground play/icon layers. |
 | 32–36 | Moodboards, 5–9 images | guarded | Visual direction | Use structured slot roles. Preserve page 34 icons, page 35 attribute labels, and page 36 copy block above/between frames. |
-| 37–39 | Copy plus four-image grid | guarded | Campaign/content examples | Title width 848 px. Preserve page 38 metrics and page 39 foreground decorative icon. |
+| 37–39 | Copy plus four-image grid | guarded | Campaign/content examples | Title width 848 px. On page 38, center each KPI value and label on the same geometric axis; preserve page 39 foreground decorative icon. |
 | 40–42 | Full-bleed image with copy card | guarded | Opener or manifesto | Replace only the background frame. Keep copy card, border, rounding, and text above the image. Page 40 title/body width is 410 px. |
 | 43–44 | Wide image | guarded | Hero visual or annotated visual | Page 43 title width 1720 px. Page 44 foreground attribute label must remain above the frame. |
 | 45–47 | Image-only grids, 4/3/2 images | safe | Moodboard or gallery | Image replacement only; preserve frame geometry and crop. |
@@ -40,7 +40,7 @@ Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66
 | 52–54 | Competitor/Needswheel diagrams | restricted | Model and competitor mapping | Page 52 contains five logo slots connected to the diagram. Preserve connectors and two-level Censydiam label. |
 | 55 | Simple timeline | guarded | Five milestones | Title 1720 px; move every date/marker/body group together. |
 | 56 | Dated timeline | guarded | Five dated milestones | Title 1200 px. Preserve number, ordinal suffix, and month rich-text regions separately. |
-| 57–58 | Gantt/table | restricted | Detailed schedule or table | Large numbers of shape-backed cells; only use with closely matching row/column structure and full-page screenshot QA. |
+| 57–58 | Gantt/table | restricted | Detailed schedule or table | Large numbers of shape-backed cells; only use with closely matching row/column structure and full-page screenshot QA. On page 57, headers/tasks are table text cells and pink durations are separate movable/resizable shapes snapped to the 16-week grid. |
 | 59–60 | Top-performing posts | guarded | Social/content results | Three image slots. Preserve number badges on 59 and statistics overlay cards on 60 above each image. |
 | 61–64 | KPI/overview variants | guarded | Performance summary | Headline width 1720 px. Keep metric cards aligned; preserve decorative arrows/icons above cards. |
 | 65 | Commercial offer table | restricted | Pricing/offer | Use only for an explicit offer request. Preserve table structure, currency emphasis, and right-side explanatory column. |

@@ -91,6 +91,7 @@ The cloud-and-grass artwork is Canva's empty-frame indicator, not meaningful con
 - Replace every semantic placeholder region, including bold labels such as `bodytext 1`. Preserving a region's formatting does not mean preserving its placeholder copy.
 - On V2 master pages 17 and 18, use the ordinary 40 pt, bold statement text box for the emphasized message. Edit or replace that text box directly; do not use the pink/yellow highlight rectangles as text anchors and do not automatically reposition or resize those rectangles. Treat highlight placement as optional manual final polish after the copy and layout are approved.
 - On V2 master page 49 (`layout=image-cards-3`), each of the three captions is one protected two-region text element. Region 1 is a short title-like bold label; region 2 is the regular descriptive body below it. Replace the regions separately with exact `find_and_replace_text`, never use whole-element `replace_text` or `format_text`, and never leave the `bodytext 1` placeholder. The matching seed alt text declares `caption=bold-title-regular-body|caption-regions=2`.
+- On V2 master page 23, keep the headline above the fixed green separator as a one-line title whenever possible. The hardened baseline is 56 pt with line height 1 in the 1720 px title band; the first numbered row starts at y=319. If replacement copy still wraps across the separator, shorten it or reduce the title modestly. When clearance requires moving the first row, move each outer badge, inner number, and mixed-format text box together; do not move only one component.
 - Keep card-label patterns intact. If the original has a bold primary line and a regular secondary line, the replacement must keep the same two-level hierarchy.
 - Keep existing font sizes whenever the new copy fits.
 - Prefer left alignment. Allow centered alignment only where the chosen layout already uses it.
@@ -120,6 +121,18 @@ On layouts where a top-row card or milestone unnecessarily constrains the headli
 
 For master page 26 and project copies derived from it, treat the four right-side milestones as one distribution system. A headline-width, headline-wrap, subtitle, or image-top change can leave the milestones uneven even when no elements overlap. After any such change, redistribute the four milestone anchors evenly between the first and last approved positions; move each outer number circle, inner number, and mixed-format text box together. Recheck the rendered slide after text replacement because different body heights can make equal anchor spacing look uneven.
 
+For master page 38 and project copies derived from it, treat each KPI value and its label as one centered metric stack. Apply centered paragraph alignment to both text elements and align their geometric horizontal centers; do not align their left edges. Canva MCP does not support vertical text-box resize, so correct these stacks with text alignment and position changes, then verify the rendered result.
+
+## Gantt and schedule editing
+
+On V2 master page 57, the month headers and first-column task names are editable text cells inside the table, while the pink duration indicators are separate empty-region `SHAPE` elements layered above the weekly grid.
+
+- Replace month and task labels by their exact page-local element IDs. Preserve the four-month, sixteen-week structure unless the user explicitly requests a structural redesign.
+- Rediscover every duration bar after copying the page. Move it with `position_element` and change its width with `resize_element`; preserve the target row's vertical anchor and the source bar height.
+- The current 1920×1080 baseline uses `grid_left=528.119` and an approximate `week_width=81.055`. For zero-based starting week `s`, use `left=grid_left+s*week_width`. For an `n`-week duration, use `width=n*week_width-12.58` to preserve the source inset. Treat these as starting geometry and verify against the copied page.
+- A three-week span beginning at the first week of the second month therefore starts near x=852.34 and has width about 230.59 px.
+- Never interpret these empty-region shapes as decoration or table-cell fills. Screenshot the full schedule after each move or resize and confirm that the bar begins and ends inside the intended week cells.
+
 ## QA checklist
 
 - Confirm every requested operation reports `success`.
@@ -132,6 +145,9 @@ For master page 26 and project copies derived from it, treat the four right-side
 - Check that foreground labels and decorations remain visible above images.
 - Check that no text boxes overlap and that the original gutters between headline, subtitle, and body remain visually credible.
 - On page-26-style image-plus-four-milestone layouts, confirm the four number-circle anchors are evenly distributed and that every circle remains vertically aligned with its own text block after headline edits.
+- On page-23-style four-part models, confirm the title remains above the fixed separator, preferably on one line at the hardened 56 pt baseline, and the first numbered row begins no higher than y=319. Confirm each badge, number, and mixed-format text block still moves as a unit.
+- On page-38-style KPI layouts, confirm every value and label share the same horizontal center. Do not accept visually offset stacks even when both elements report centered paragraph alignment.
+- On page-57-style Gantt layouts, confirm all edited month/task labels are correct and each pink duration bar snaps to the intended weekly start and duration without changing row alignment or covering grid borders.
 - On every section divider, confirm the title element's geometric center is `(960, 540)` within a small rounding tolerance after wrapping or font-size correction. Centered paragraph alignment alone is insufficient. Re-read the rendered height and reposition vertically after every content or typography change; do not allow the general left-alignment rule to override this layout family.
 - Check whether an unexpectedly early line break is caused by an unnecessarily narrow text box. Do not treat font-size reduction as the default fix when safe horizontal space is available.
 - Confirm that no unresolved template strings remain on used pages, especially bold `bodytext` labels in multi-region elements.

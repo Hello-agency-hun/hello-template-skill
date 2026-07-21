@@ -45,6 +45,7 @@
 - Prioritize useful fields over exhaustive labeling because the design has a practical 500-field autofill ceiling.
 - Direct image editing by `element_id` is sufficient; image slots do not all need dataset labels.
 - Missing image autofill labels do not imply that nearby text is unimportant. Inspect empty-region shapes visually before classifying them as decorative.
+- Empty-region shapes may also encode functional data, such as the pink duration bars on page 57. Preserve their layer order and edit their position/width as schedule geometry rather than treating them as decorative fills.
 
 ## Verified identifiers
 

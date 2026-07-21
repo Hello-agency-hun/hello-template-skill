@@ -27,7 +27,7 @@ Region count is a warning boundary, not proof that a box is ordinary text. Whole
 Use the available horizontal space before shrinking type. The AI-ready master uses these corrected reusable title widths:
 
 - Pages 5–8 section dividers: title band x=100, width=1720 px, horizontal text alignment centered. The master baseline is top=278.6, height=522.8, whose element center is exactly `(960, 540)`. Derived copies may return a different rendered height after replacement or formatting; always calculate `top=(1080-height)/2` from the returned height and reposition the element. Do not vertically resize through MCP. Preserve exact two-axis centering for one-line and wrapped titles of any length; only reduce font size after the full symmetric band is used, then re-read height and recenter.
-- Page 23 four-part model: 1720 px.
+- Page 23 four-part model: 1720 px, hardened to 56 pt with line height 1. Keep the headline on one line above the fixed separator whenever possible; the first numbered row baseline is y=319. If the title still wraps, shorten or reduce it before moving downstream groups. Never leave the title crossing the separator.
 - Page 25 compact four-part model: 1720 px.
 - Page 13 narrow team grid: 557 px.
 - Pages 17–20 full-width content layouts: 1720 px.
@@ -60,6 +60,26 @@ For every other layout, keep the source size when the replacement fits. If the t
 4. The visual gutter is at least comparable to the source layout.
 
 If any check fails, shorten the title, reduce its size modestly, move downstream elements together, or choose another layout. Moving only the subtitle is insufficient when a separator line also intersects the title.
+
+## Page 38 metric-stack geometry
+
+The three KPI values and their labels are separate text elements. Center paragraph alignment alone does not guarantee that a value and label look centered together when their box widths differ.
+
+- Apply `text_align:center` to both elements in every value/label pair.
+- Align the two elements by geometric horizontal center, not by left edge.
+- Correct offsets with `position_element`. Canva MCP rejects vertical text-box resizing, so do not use height changes as an alignment method.
+- Recheck the rendered page because short values such as `95K` make even small offsets noticeable.
+
+## Page 57 Gantt geometry
+
+The schedule is a hybrid object: month and task labels are editable table-cell text, while the pink time spans are independent empty-region shapes above the grid.
+
+- Baseline weekly grid: left edge `528.119`, 16 columns, approximate week width `81.055` px.
+- Start at zero-based week `s`: `left=528.119+s*81.055`.
+- Duration of `n` weeks: `width=n*81.055-12.58`, preserving the source horizontal inset.
+- Preserve the chosen task row's top coordinate and the source bar height. Rediscover element IDs in every copied project deck.
+- A tested three-week bar beginning in the second month's first week uses approximately `left=852.34`, `width=230.59`.
+- Always verify full-page rendering after changing table text or duration geometry; operation success does not prove cell alignment.
 
 ## MCP-invisible text inside shapes
 
