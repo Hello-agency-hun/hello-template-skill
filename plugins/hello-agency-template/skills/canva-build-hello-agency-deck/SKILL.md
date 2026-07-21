@@ -9,9 +9,9 @@ Create project decks from the AI-ready master while preserving the original layo
 
 ## Canonical Canva objects
 
-- Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. This plugin bundles the Canva connector metadata and requests authentication on install through its marketplace policy. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
+- Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. The distributed plugin bundles the Canva connector metadata and requests authentication on install through its marketplace policy. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
 - Original brand template: `EAGz36qlWxA`. Never edit it.
-- AI-ready master V2: `DAHP_2UkSqc` (`Hello Agency – AI Ready Master V2`). Use this for new project decks.
+- AI-ready master V2: `DAHP_2UkSqc` (`Hello Agency – AI Ready Master V2`), currently 66 pages. Use this for new project decks.
 - Legacy AI-ready master: `DAHP9MhUpyU`. Keep only as a rollback source; do not use it for new decks.
 - Neutral seed image: `MAHP9ae86Fw` (`Hello Agency AI-ready square image placeholder`).
 - Verified workflow test: `DAHP9Y5z9a4`.
@@ -23,8 +23,8 @@ Treat IDs returned by an editing transaction as session data. Rediscover element
 ### Phase 1: content deck
 
 1. Convert the brief into a concise narrative, full slide plan, and complete draft copy. State any major content assumptions.
-2. Select the smallest useful set of master pages using `layout-catalog.md`. Pages 1–3 are instructions. Pages 4–7 are usable client openers. Pages 68–75 are sustainability references and should be used only when relevant. Page 76 is a restricted offer layout. Always include page 77 as the final closing slide.
-3. Copy the selected pages plus page 77 from `DAHP_2UkSqc` into a new design, preserving page 77 as the last page. Treat the closing slide as mandatory and normally additional to the requested narrative slide count. Never alter either master while producing a project deck.
+2. Select the smallest useful set of master pages using `layout-catalog.md`. Pages 1–4 are client openers. Pages 1–64 are reusable content/layout pages according to their catalog tier. Page 65 is a restricted offer layout. Always include page 66 as the final closing slide. The former instruction and sustainability-reference pages are no longer present in V2.
+3. Copy the selected pages plus page 66 from `DAHP_2UkSqc` into a new design, preserving page 66 as the last page. Treat the closing slide as mandatory and normally additional to the requested narrative slide count. Never alter either master while producing a project deck.
 4. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills from the transaction response.
 5. Record each target text element's original regions, formatting hierarchy, position, dimensions, and relationship to neighboring text boxes before editing.
 6. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
@@ -89,11 +89,12 @@ The cloud-and-grass artwork is Canva's empty-frame indicator, not meaningful con
 - Treat any element with more than one returned region as `format_text`-protected. Never call whole-element `format_text` on it, including seemingly harmless font-size or line-height changes.
 - When one element contains differently formatted regions, use targeted `find_and_replace_text` operations for each original region whenever possible. Avoid replacing the entire element with `replace_text`, because that can flatten mixed formatting.
 - Replace every semantic placeholder region, including bold labels such as `bodytext 1`. Preserving a region's formatting does not mean preserving its placeholder copy.
-- On V2 master pages 20 and 21, use the ordinary 40 pt, bold statement text box for the emphasized message. Edit or replace that text box directly; do not use the pink/yellow highlight rectangles as text anchors and do not automatically reposition or resize those rectangles. Treat highlight placement as optional manual final polish after the copy and layout are approved.
+- On V2 master pages 17 and 18, use the ordinary 40 pt, bold statement text box for the emphasized message. Edit or replace that text box directly; do not use the pink/yellow highlight rectangles as text anchors and do not automatically reposition or resize those rectangles. Treat highlight placement as optional manual final polish after the copy and layout are approved.
+- On V2 master page 49 (`layout=image-cards-3`), each of the three captions is one protected two-region text element. Region 1 is a short title-like bold label; region 2 is the regular descriptive body below it. Replace the regions separately with exact `find_and_replace_text`, never use whole-element `replace_text` or `format_text`, and never leave the `bodytext 1` placeholder. The matching seed alt text declares `caption=bold-title-regular-body|caption-regions=2`.
 - Keep card-label patterns intact. If the original has a bold primary line and a regular secondary line, the replacement must keep the same two-level hierarchy.
 - Keep existing font sizes whenever the new copy fits.
 - Prefer left alignment. Allow centered alignment only where the chosen layout already uses it.
-- Treat section-divider layouts derived from master pages 8–11 as a mandatory two-axis centered exception: the title element itself, not merely its paragraph alignment, must be centered on the full 1920 x 1080 slide regardless of title length or line count. Horizontally use the symmetric title band x=100, width=1720 and centered paragraph alignment. After every text replacement or formatting change, read the element's returned rendered height and set `top=(1080-height)/2`; verify `left+width/2=960` and `top+height/2=540`. Canva MCP does not support vertical element resize, so never try to force a title height: adjust font size or line height if needed, read the new height, and reposition again. If the centered block would collide with the logo or subtitle, reduce typography and recenter instead of offsetting the title away from the slide center.
+- Treat section-divider layouts derived from master pages 5–8 as a mandatory two-axis centered exception: the title element itself, not merely its paragraph alignment, must be centered on the full 1920 x 1080 slide regardless of title length or line count. Horizontally use the symmetric title band x=100, width=1720 and centered paragraph alignment. After every text replacement or formatting change, read the element's returned rendered height and set `top=(1080-height)/2`; verify `left+width/2=960` and `top+height/2=540`. Canva MCP does not support vertical element resize, so never try to force a title height: adjust font size or line height if needed, read the new height, and reposition again. If the centered block would collide with the logo or subtitle, reduce typography and recenter instead of offsetting the title away from the slide center.
 - Never justify paragraphs.
 - Match exact element IDs when placeholder strings repeat across a page; avoid broad find-and-replace operations that may affect unrelated elements.
 - Autofill labels are optional optimization only. Canva may reject new labels near its dataset ceiling, and editing transactions do not reliably expose existing labels. Resolve text roles from the V2 layout catalog, page-local geometry, region structure, and visible placeholder text; never make successful autofill-label lookup a prerequisite.
@@ -117,26 +118,27 @@ For standard 1920×1080 title layouts, use the tested safety profiles in `text-r
 
 On layouts where a top-row card or milestone unnecessarily constrains the headline, prefer converting the title into a full-width top band and move the conflicting group downward as a unit. Do not move only the label or only its badge.
 
-For master page 29 and project copies derived from it, treat the four right-side milestones as one distribution system. A headline-width, headline-wrap, subtitle, or image-top change can leave the milestones uneven even when no elements overlap. After any such change, redistribute the four milestone anchors evenly between the first and last approved positions; move each outer number circle, inner number, and mixed-format text box together. Recheck the rendered slide after text replacement because different body heights can make equal anchor spacing look uneven.
+For master page 26 and project copies derived from it, treat the four right-side milestones as one distribution system. A headline-width, headline-wrap, subtitle, or image-top change can leave the milestones uneven even when no elements overlap. After any such change, redistribute the four milestone anchors evenly between the first and last approved positions; move each outer number circle, inner number, and mixed-format text box together. Recheck the rendered slide after text replacement because different body heights can make equal anchor spacing look uneven.
 
 ## QA checklist
 
 - Confirm every requested operation reports `success`.
 - During Phase 2, confirm no intended image slot remains on `MAHP9ae86Fw` unless the brief intentionally leaves it empty. Seed frames are expected during Phase 1 content review.
-- In the V2 master and untouched V2 copies, confirm every seed fill exposes an `HA_V2|` alt text with a page-local unique slot number. Treat page 53 as `model-visual`, not as a generic mood photo.
+- In the V2 master and untouched V2 copies, confirm every seed fill exposes an `HA_V2|` alt text with a page-local unique slot number. Treat page 50 as `model-visual`, not as a generic mood photo.
 - Inspect representative crops for portrait, landscape, collage, full-bleed, rounded-card, annotated-image, and small-logo frames.
 - Confirm every image supports the specific slide message rather than merely matching the overall topic.
 - Confirm user images and generated images feel like one coherent visual system.
 - Confirm generated images contain no unintended text, logos, or watermarks and remain usable under the slide's crop.
 - Check that foreground labels and decorations remain visible above images.
 - Check that no text boxes overlap and that the original gutters between headline, subtitle, and body remain visually credible.
-- On page-29-style image-plus-four-milestone layouts, confirm the four number-circle anchors are evenly distributed and that every circle remains vertically aligned with its own text block after headline edits.
+- On page-26-style image-plus-four-milestone layouts, confirm the four number-circle anchors are evenly distributed and that every circle remains vertically aligned with its own text block after headline edits.
 - On every section divider, confirm the title element's geometric center is `(960, 540)` within a small rounding tolerance after wrapping or font-size correction. Centered paragraph alignment alone is insufficient. Re-read the rendered height and reposition vertically after every content or typography change; do not allow the general left-alignment rule to override this layout family.
 - Check whether an unexpectedly early line break is caused by an unnecessarily narrow text box. Do not treat font-size reduction as the default fix when safe horizontal space is available.
 - Confirm that no unresolved template strings remain on used pages, especially bold `bodytext` labels in multi-region elements.
 - Check that text stays inside its original bounds without aggressive type shrinking.
 - Compare multi-region elements with the master and confirm that bold/regular, size, color, and line-level emphasis were not flattened.
-- On pages derived from V2 master pages 20–21, confirm the emphasized statement remains an ordinary editable bold text box with the master geometry; ignore the two colored highlight rectangles during automated QA unless the user explicitly asks to place them.
+- On page-49-style three-card layouts, confirm all three title regions are bold, all three description regions are regular, each badge/caption pair remains aligned with its own frame, and no placeholder `bodytext 1` remains.
+- On pages derived from V2 master pages 17–18, confirm the emphasized statement remains an ordinary editable bold text box with the master geometry; ignore the two colored highlight rectangles during automated QA unless the user explicitly asks to place them.
 - Screenshot every page whose headline, body length, mixed formatting, or text-box position changed. Inspect the rendered slide rather than relying only on operation status.
 - Compare high-risk pages side by side with the corresponding master layout: long headlines, image captions, full-bleed copy cards, dense grids, and annotated images.
 - Retrieve a thumbnail for every changed page, not only the first page returned by the editing operation.

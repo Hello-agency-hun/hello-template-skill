@@ -37,11 +37,11 @@
 
 ## Editability policy
 
-- Pages 1–3 contain usage guidance and are not project layouts.
-- Pages 4–7 are client opener layouts and are valid project pages.
-- Pages 68–75 are sustainability reference/example pages and should be selected only when relevant.
-- Page 76 is a restricted commercial-offer layout; use it only for an explicit offer or pricing-table request.
-- Page 77 is the mandatory Hello Agency closing slide. Include it unchanged as the final page of every project deck.
+- The current V2 master has 66 pages. The former usage-guidance and sustainability-reference pages have been removed.
+- Pages 1–4 are client opener layouts and are valid project pages.
+- Pages 1–64 are usable layout pages according to the tiers in `layout-catalog.md`.
+- Page 65 is a restricted commercial-offer layout; use it only for an explicit offer or pricing-table request.
+- Page 66 is the mandatory Hello Agency closing slide. Include it unchanged as the final page of every project deck.
 - Prioritize useful fields over exhaustive labeling because the design has a practical 500-field autofill ceiling.
 - Direct image editing by `element_id` is sufficient; image slots do not all need dataset labels.
 - Missing image autofill labels do not imply that nearby text is unimportant. Inspect empty-region shapes visually before classifying them as decorative.
@@ -51,5 +51,5 @@
 - AI-ready master V2 design: `DAHP_2UkSqc`
 - Legacy master design: `DAHP9MhUpyU`
 - Neutral seed asset: `MAHP9ae86Fw`
-- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata.
+- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure was re-audited on 2026-07-21.
 - Use `layout-catalog.md` and `frame-inventory.md` as the current page map. The older workspace placeholder manifest uses pre-V2 page numbering and is geometry evidence only.

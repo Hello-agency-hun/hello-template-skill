@@ -4,19 +4,21 @@ Read this reference before formatting mixed-region text, inserting long titles, 
 
 ## Whole-element `format_text` protection
 
-The master currently contains 40 multi-region elements across these MCP page indices:
+The current 66-page master contains 45 multi-region elements across these MCP page indices:
 
 | Pages | Count | Pattern | Rule |
 |---|---:|---|---|
-| 16 | 8 | Bold card label + regular descriptor | Replace each region separately; never use whole-element `format_text`. |
-| 17 | 6 | Bold card label + regular descriptor | Same as page 16. |
-| 18–19 | 1 each | `HELLO` + `Agency` footer wordmark | Static brand element; do not edit or format. |
-| 26, 28, 29 | 4 each | Small `bodytext 1` label + regular body | Replace the label and body separately. Preserve formatting, but never leave `bodytext 1` in a project deck. |
-| 40 | 1 | Two differently emphasized paragraphs | Preserve paragraph-level styling. |
-| 53 | 1 | Inline emphasized phrases in a long paragraph | Use exact `find_and_replace_text`; never flatten formatting. |
-| 54 | 2 | Two-level model titles | Preserve bold/regular line hierarchy. |
-| 55–57 | 1 each | `Censydiam` + `Target Group Model` | Preserve two-level hierarchy. |
-| 59 | 5 | Date number + ordinal suffix + month | Protect superscript/suffix styling; replace regions separately. |
+| 13 | 8 | Bold card label + regular descriptor | Replace each region separately; never use whole-element `format_text`. |
+| 14 | 6 | Bold card label + regular descriptor | Same as page 13. |
+| 15–16 | 1 each | `HELLO` + `Agency` footer wordmark | Static brand element; do not edit or format. |
+| 23, 25, 26 | 4 each | Small `bodytext 1` label + regular body | Replace the label and body separately. Preserve formatting, but never leave `bodytext 1` in a project deck. |
+| 37 | 1 | Two differently emphasized paragraphs | Preserve paragraph-level styling. |
+| 49 | 3 | Bold title-like card label + regular caption body | Replace the two regions separately with exact `find_and_replace_text`; never use whole-element `replace_text` or `format_text`. Match each caption to its badge and frame. |
+| 50 | 1 | Inline emphasized phrases in a long paragraph | Use exact `find_and_replace_text`; never flatten formatting. |
+| 51 | 2 | Two-level model titles | Preserve bold/regular line hierarchy. |
+| 52–54 | 1 each | `Censydiam` + `Target Group Model` | Preserve two-level hierarchy. |
+| 56 | 5 | Date number + ordinal suffix + month | Protect superscript/suffix styling; replace regions separately. |
+| 66 | 2 | Two-level closing statement and `HELLO` + `Agency` wordmark | Static closing-slide hierarchy; copy the page unchanged and do not edit or format these elements. |
 
 Region count is a warning boundary, not proof that a box is ordinary text. Whole-element `format_text` applies the requested property to every region and can make descriptors bold, remove hierarchy, or destroy ordinal styling.
 
@@ -24,31 +26,31 @@ Region count is a warning boundary, not proof that a box is ordinary text. Whole
 
 Use the available horizontal space before shrinking type. The AI-ready master uses these corrected reusable title widths:
 
-- Pages 8–11 section dividers: title band x=100, width=1720 px, horizontal text alignment centered. The master baseline is top=278.6, height=522.8, whose element center is exactly `(960, 540)`. Derived copies may return a different rendered height after replacement or formatting; always calculate `top=(1080-height)/2` from the returned height and reposition the element. Do not vertically resize through MCP. Preserve exact two-axis centering for one-line and wrapped titles of any length; only reduce font size after the full symmetric band is used, then re-read height and recenter.
-- Page 26 four-part model: 1720 px.
-- Page 28 compact four-part model: 1720 px.
-- Page 16 narrow team grid: 557 px.
-- Pages 20–23 full-width content layouts: 1720 px.
-- Page 27 image/text split: 993 px, ending before the image-column gutter.
-- Page 29 split four-part model: 1400 px full-width top band; subtitle begins at y=280. Keep the four right-side milestone anchors at y=220, 446.67, 673.33, and 900, giving an even 226.67 px distribution. Move each group's outer number circle, inner number, and mixed-format text box together. Any headline-width, wrapping, subtitle, or image-top edit must trigger redistribution and a fresh screenshot check.
-- Page 30 split text/model layout: 993 px.
-- Page 31 image/text split: 512 px, ending before the image-column gutter.
-- Pages 32–35 image/text layouts: 848 px.
-- Pages 36–38 moodboard layouts: 993 px.
-- Pages 40–42 image-grid layouts: 848 px.
-- Page 43 full-bleed copy card: 410 px title/body inside a correspondingly widened card.
-- Page 46 full-width image layout: 1720 px.
-- Page 51 split image-grid layout: 848 px.
-- Page 53 model explainer: 1720 px.
-- Pages 58, 60, and 61 timeline/table layouts: 1720 px.
-- Page 59 timeline: 1200 px.
-- Pages 62–66 performance/overview: 1720 px.
-- Page 67 split overview: 1720 px because the card grid begins below the title band.
+- Pages 5–8 section dividers: title band x=100, width=1720 px, horizontal text alignment centered. The master baseline is top=278.6, height=522.8, whose element center is exactly `(960, 540)`. Derived copies may return a different rendered height after replacement or formatting; always calculate `top=(1080-height)/2` from the returned height and reposition the element. Do not vertically resize through MCP. Preserve exact two-axis centering for one-line and wrapped titles of any length; only reduce font size after the full symmetric band is used, then re-read height and recenter.
+- Page 23 four-part model: 1720 px.
+- Page 25 compact four-part model: 1720 px.
+- Page 13 narrow team grid: 557 px.
+- Pages 17–20 full-width content layouts: 1720 px.
+- Page 24 image/text split: 993 px, ending before the image-column gutter.
+- Page 26 split four-part model: 1400 px full-width top band; subtitle begins at y=280. Keep the four right-side milestone anchors at y=220, 446.67, 673.33, and 900, giving an even 226.67 px distribution. Move each group's outer number circle, inner number, and mixed-format text box together. Any headline-width, wrapping, subtitle, or image-top edit must trigger redistribution and a fresh screenshot check.
+- Page 27 split text/model layout: 993 px.
+- Page 28 image/text split: 512 px, ending before the image-column gutter.
+- Pages 29–32 image/text layouts: 848 px.
+- Pages 33–35 moodboard layouts: 993 px.
+- Pages 37–39 image-grid layouts: 848 px.
+- Page 40 full-bleed copy card: 410 px title/body inside a correspondingly widened card.
+- Page 43 full-width image layout: 1720 px.
+- Page 48 split image-grid layout: 848 px.
+- Page 50 model explainer: 1720 px.
+- Pages 55, 57, and 58 timeline/table layouts: 1720 px.
+- Page 56 timeline: 1200 px.
+- Pages 59–63 performance/overview: 1720 px.
+- Page 64 split overview: 1720 px because the card grid begins below the title band.
 
-- Narrow team grid, page 16: headline 72 pt, line height 1; body begins at y=424.
-- Wide team grid, page 17: headline 64 pt, line height 1; body begins at y=280.
-- Full-bleed copy card, page 43: title 40 pt, width 410; body begins at y=665.
-- Performance and overview family, pages 62–67: headline 64 pt, line height 1.
+- Narrow team grid, page 13: headline 72 pt, line height 1; body begins at y=424.
+- Wide team grid, page 14: headline 64 pt, line height 1; body begins at y=280.
+- Full-bleed copy card, page 40: title 40 pt, width 410; body begins at y=665.
+- Performance and overview family, pages 59–64: headline 64 pt, line height 1.
 
 For every other layout, keep the source size when the replacement fits. If the title becomes taller, verify:
 
@@ -63,7 +65,7 @@ If any check fails, shorten the title, reduce its size modestly, move downstream
 
 Visible text can appear as a `SHAPE` with `regions: []`. Do not treat it as decorative or irrelevant without a screenshot.
 
-- Current master V2 pages 20 and 21 both contain the same ordinary editable 40 pt, bold statement text box with matching geometry. Page 21 places it above the three numbered principle groups.
+- Current master V2 pages 17 and 18 both contain the same ordinary editable 40 pt, bold statement text box with matching geometry. Page 18 places it above the three numbered principle groups.
 - Both layouts also contain pink and yellow highlight rectangles exposed by MCP as empty-region shapes. They are not dependencies of the statement text and should not be used as anchors during automated editing.
 - Replace the bold statement through its ordinary text element, preserve its bold/uppercase hierarchy and master geometry, and keep it above the body copy or numbered groups.
 - Do not automatically resize or reposition the two colored highlight rectangles. Leave them untouched for optional manual final placement after copy and layout approval, unless the user explicitly asks for highlight alignment.
@@ -73,4 +75,4 @@ Visible text can appear as a `SHAPE` with `regions: []`. Do not treat it as deco
 
 The 500-field limit primarily prevented additional autofill labels on later image frames; it did not make nearby text boxes irrelevant. All seeded frames remain editable by `element_id` through `update_fill`.
 
-Pages 1–3 are instructions, pages 68–75 are sustainability references, page 76 is restricted, and page 77 is the mandatory closing slide. Autofill labeling is not a reliable runtime dependency in V2; use the layout catalog, element geometry, rich-text regions, and structured image alt metadata. Empty-region shapes elsewhere may be meaningful foreground text, badges, highlights, or annotations and require visual inspection.
+The current V2 has no instruction or sustainability-reference pages. Page 65 is restricted and page 66 is the mandatory closing slide. Autofill labeling is not a reliable runtime dependency in V2; use the layout catalog, element geometry, rich-text regions, and structured image alt metadata. On page 49, the three matching seed fills explicitly declare `caption=bold-title-regular-body|caption-regions=2`. Empty-region shapes elsewhere may be meaningful foreground text, badges, highlights, or annotations and require visual inspection.
