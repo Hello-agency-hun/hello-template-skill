@@ -1,0 +1,20 @@
+{
+  "name": "hello-agency",
+  "interface": {
+    "displayName": "Hello Agency"
+  },
+  "plugins": [
+    {
+      "name": "hello-agency-template",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hello-agency-template"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

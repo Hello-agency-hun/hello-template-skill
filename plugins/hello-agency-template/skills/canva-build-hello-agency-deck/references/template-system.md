@@ -1,0 +1,55 @@
+# Hello Agency template system
+
+## Preservation rules
+
+- Work in a copied project deck, never in the original brand template or AI-ready master.
+- Preserve the template's typography scale. Change layouts instead of shrinking type aggressively.
+- Keep body copy left-aligned unless the layout explicitly centers emphasized content. Never justify text.
+- Keep black Hello brand elements black.
+- Recolor complementary vectors and icons only when adapting the deck to a client brand.
+- Treat rulers and guides as part of the layout system.
+
+## Rich-text hierarchy
+
+- Read the original text regions before editing. Region boundaries often encode deliberate hierarchy, such as bold title plus regular descriptor, or uppercase eyebrow plus larger headline.
+- Preserve region-level emphasis by replacing each region's text separately. Whole-element replacement is unsafe when the element contains mixed formatting.
+- Follow the source ordering and emphasis rules instead of inventing a new hierarchy from the replacement copy.
+- Preserve the number and purpose of levels in image captions and cards. A two-level caption must remain a two-level caption.
+- Never use whole-element `format_text` when the transaction returns more than one region. See `text-risk-inventory.md` for the protected master patterns.
+
+## Text geometry and overflow
+
+- Record original text-box positions and dimensions before replacement, then compare them with the post-edit response.
+- Treat `headline.top + headline.height >= body.top` as a collision requiring correction.
+- Preserve the original gutter between vertically stacked text elements when possible.
+- Resolve fit problems by shortening copy, then modestly reducing type, repositioning the following box, adjusting body size/line height, or selecting another layout.
+- Use screenshots to verify the final rendered result. Operation success does not prove that the layout remains intact.
+- Give special attention to long headlines, full-bleed copy cards, dense grids, and any element whose source contains multiple formatted regions.
+- Check separator lines as collision targets, not only neighboring text boxes. A wrapped title can cross a rule even when the subtitle is moved down.
+- Use the tested page-family sizes and positions in `text-risk-inventory.md` before inventing new geometry.
+
+## Frame fidelity
+
+- Fill original Canva frames rather than covering them with new rectangles.
+- Preserve exact position, dimensions, mask, crop behavior, focal framing, corner radius, stroke, rotation, and transparency.
+- Keep original stacking order. Text, labels, badges, numbers, icons, and annotations placed above a frame must remain above the replacement image.
+- Treat the cloud-and-grass artwork as disposable Canva placeholder UI.
+
+## Editability policy
+
+- Pages 1–3 contain usage guidance and are not project layouts.
+- Pages 4–7 are client opener layouts and are valid project pages.
+- Pages 68–75 are sustainability reference/example pages and should be selected only when relevant.
+- Page 76 is a restricted commercial-offer layout; use it only for an explicit offer or pricing-table request.
+- Page 77 is the mandatory Hello Agency closing slide. Include it unchanged as the final page of every project deck.
+- Prioritize useful fields over exhaustive labeling because the design has a practical 500-field autofill ceiling.
+- Direct image editing by `element_id` is sufficient; image slots do not all need dataset labels.
+- Missing image autofill labels do not imply that nearby text is unimportant. Inspect empty-region shapes visually before classifying them as decorative.
+
+## Verified identifiers
+
+- AI-ready master V2 design: `DAHP_2UkSqc`
+- Legacy master design: `DAHP9MhUpyU`
+- Neutral seed asset: `MAHP9ae86Fw`
+- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata.
+- Use `layout-catalog.md` and `frame-inventory.md` as the current page map. The older workspace placeholder manifest uses pre-V2 page numbering and is geometry evidence only.

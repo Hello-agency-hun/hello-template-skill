@@ -1,0 +1,30 @@
+{
+  "name": "hello-agency-template",
+  "version": "1.0.0",
+  "description": "Build and visually QA Hello Agency Canva presentations from the shared AI-ready master.",
+  "author": {
+    "name": "Hello Agency",
+    "url": "https://github.com/Hello-agency-hun"
+  },
+  "homepage": "https://github.com/Hello-agency-hun/hello-template-skill",
+  "repository": "https://github.com/Hello-agency-hun/hello-template-skill",
+  "license": "MIT",
+  "keywords": ["canva", "presentation", "hello-agency", "template", "brand"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hello Agency Canva Deck",
+    "shortDescription": "Build accurate decks from the Hello AI-ready master.",
+    "longDescription": "Creates content-first Hello Agency presentations in Canva, preserves the master layout system, replaces seeded image frames, and performs visual QA before saving.",
+    "developerName": "Hello Agency",
+    "category": "Creativity",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://github.com/Hello-agency-hun/hello-template-skill",
+    "defaultPrompt": [
+      "Készíts Hello Agency prezentációt a briefemből.",
+      "Építs tartalmi decket az AI-ready masterből, majd ellenőrizd a layoutot.",
+      "Töltsd fel a jóváhagyott képeket és cseréld ki a seed frame-eket."
+    ],
+    "brandColor": "#FF2DC7"
+  },
+  "apps": "./.app.json"
+}

@@ -1,0 +1,76 @@
+# Text-risk inventory
+
+Read this reference before formatting mixed-region text, inserting long titles, or editing text rendered inside shapes.
+
+## Whole-element `format_text` protection
+
+The master currently contains 40 multi-region elements across these MCP page indices:
+
+| Pages | Count | Pattern | Rule |
+|---|---:|---|---|
+| 16 | 8 | Bold card label + regular descriptor | Replace each region separately; never use whole-element `format_text`. |
+| 17 | 6 | Bold card label + regular descriptor | Same as page 16. |
+| 18–19 | 1 each | `HELLO` + `Agency` footer wordmark | Static brand element; do not edit or format. |
+| 26, 28, 29 | 4 each | Small `bodytext 1` label + regular body | Replace the label and body separately. Preserve formatting, but never leave `bodytext 1` in a project deck. |
+| 40 | 1 | Two differently emphasized paragraphs | Preserve paragraph-level styling. |
+| 53 | 1 | Inline emphasized phrases in a long paragraph | Use exact `find_and_replace_text`; never flatten formatting. |
+| 54 | 2 | Two-level model titles | Preserve bold/regular line hierarchy. |
+| 55–57 | 1 each | `Censydiam` + `Target Group Model` | Preserve two-level hierarchy. |
+| 59 | 5 | Date number + ordinal suffix + month | Protect superscript/suffix styling; replace regions separately. |
+
+Region count is a warning boundary, not proof that a box is ordinary text. Whole-element `format_text` applies the requested property to every region and can make descriptors bold, remove hierarchy, or destroy ordinal styling.
+
+## Long-title safety profiles
+
+Use the available horizontal space before shrinking type. The AI-ready master uses these corrected reusable title widths:
+
+- Pages 8–11 section dividers: title band x=100, width=1720 px, horizontal text alignment centered. The master baseline is top=278.6, height=522.8, whose element center is exactly `(960, 540)`. Derived copies may return a different rendered height after replacement or formatting; always calculate `top=(1080-height)/2` from the returned height and reposition the element. Do not vertically resize through MCP. Preserve exact two-axis centering for one-line and wrapped titles of any length; only reduce font size after the full symmetric band is used, then re-read height and recenter.
+- Page 26 four-part model: 1720 px.
+- Page 28 compact four-part model: 1720 px.
+- Page 16 narrow team grid: 557 px.
+- Pages 20–23 full-width content layouts: 1720 px.
+- Page 27 image/text split: 993 px, ending before the image-column gutter.
+- Page 29 split four-part model: 1400 px full-width top band; subtitle begins at y=280. Keep the four right-side milestone anchors at y=220, 446.67, 673.33, and 900, giving an even 226.67 px distribution. Move each group's outer number circle, inner number, and mixed-format text box together. Any headline-width, wrapping, subtitle, or image-top edit must trigger redistribution and a fresh screenshot check.
+- Page 30 split text/model layout: 993 px.
+- Page 31 image/text split: 512 px, ending before the image-column gutter.
+- Pages 32–35 image/text layouts: 848 px.
+- Pages 36–38 moodboard layouts: 993 px.
+- Pages 40–42 image-grid layouts: 848 px.
+- Page 43 full-bleed copy card: 410 px title/body inside a correspondingly widened card.
+- Page 46 full-width image layout: 1720 px.
+- Page 51 split image-grid layout: 848 px.
+- Page 53 model explainer: 1720 px.
+- Pages 58, 60, and 61 timeline/table layouts: 1720 px.
+- Page 59 timeline: 1200 px.
+- Pages 62–66 performance/overview: 1720 px.
+- Page 67 split overview: 1720 px because the card grid begins below the title band.
+
+- Narrow team grid, page 16: headline 72 pt, line height 1; body begins at y=424.
+- Wide team grid, page 17: headline 64 pt, line height 1; body begins at y=280.
+- Full-bleed copy card, page 43: title 40 pt, width 410; body begins at y=665.
+- Performance and overview family, pages 62–67: headline 64 pt, line height 1.
+
+For every other layout, keep the source size when the replacement fits. If the title becomes taller, verify:
+
+1. `title.top + title.height < next_text.top`.
+2. The title does not cross a separator rule or decorative line.
+3. The subtitle ends before the first image, chart, or card row.
+4. The visual gutter is at least comparable to the source layout.
+
+If any check fails, shorten the title, reduce its size modestly, move downstream elements together, or choose another layout. Moving only the subtitle is insufficient when a separator line also intersects the title.
+
+## MCP-invisible text inside shapes
+
+Visible text can appear as a `SHAPE` with `regions: []`. Do not treat it as decorative or irrelevant without a screenshot.
+
+- Current master V2 pages 20 and 21 both contain the same ordinary editable 40 pt, bold statement text box with matching geometry. Page 21 places it above the three numbered principle groups.
+- Both layouts also contain pink and yellow highlight rectangles exposed by MCP as empty-region shapes. They are not dependencies of the statement text and should not be used as anchors during automated editing.
+- Replace the bold statement through its ordinary text element, preserve its bold/uppercase hierarchy and master geometry, and keep it above the body copy or numbered groups.
+- Do not automatically resize or reposition the two colored highlight rectangles. Leave them untouched for optional manual final placement after copy and layout approval, unless the user explicitly asks for highlight alignment.
+- Never edit the master with project-specific copy; copy the chosen page into the project deck first.
+
+## Label coverage clarification
+
+The 500-field limit primarily prevented additional autofill labels on later image frames; it did not make nearby text boxes irrelevant. All seeded frames remain editable by `element_id` through `update_fill`.
+
+Pages 1–3 are instructions, pages 68–75 are sustainability references, page 76 is restricted, and page 77 is the mandatory closing slide. Autofill labeling is not a reliable runtime dependency in V2; use the layout catalog, element geometry, rich-text regions, and structured image alt metadata. Empty-region shapes elsewhere may be meaningful foreground text, badges, highlights, or annotations and require visual inspection.

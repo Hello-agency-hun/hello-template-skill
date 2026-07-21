@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hello Agency Canva Deck"
+  short_description: "Build Hello decks content-first, then add imagery"
+  default_prompt: "Use $canva-build-hello-agency-deck to build and QA the complete Canva content deck first. After I approve and save it, plan, upload, generate, place, and QA the imagery in a separate pass."

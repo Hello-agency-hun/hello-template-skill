@@ -1,0 +1,147 @@
+---
+name: canva-build-hello-agency-deck
+description: Build, populate, edit, and visually QA Hello Agency presentations in Canva from a brief or outline using the AI-ready master. Use for pitch decks, project presentations, strategy decks, case studies, moodboards, two-phase content-first deck creation, context-derived slide imagery, user-uploaded photos, ImageGen mood images, master-layout selection, rich-text preservation, text-fit correction, frame fidelity, layers, or browser-assisted frame recovery.
+---
+
+# Build a Hello Agency Canva deck
+
+Create project decks from the AI-ready master while preserving the original layout system. Read [references/template-system.md](references/template-system.md) before editing. Read [references/layout-catalog.md](references/layout-catalog.md) before selecting or copying master pages. Read [references/frame-inventory.md](references/frame-inventory.md) when selecting image-heavy layouts or diagnosing missing fills. Read [references/text-risk-inventory.md](references/text-risk-inventory.md) before editing mixed-format text, long slide titles, highlighted headlines, captions, or dense text cards. Read [references/mood-imagery.md](references/mood-imagery.md) when Phase 2 begins.
+
+## Canonical Canva objects
+
+- Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. This plugin bundles the Canva connector metadata and requests authentication on install through its marketplace policy. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
+- Original brand template: `EAGz36qlWxA`. Never edit it.
+- AI-ready master V2: `DAHP_2UkSqc` (`Hello Agency – AI Ready Master V2`). Use this for new project decks.
+- Legacy AI-ready master: `DAHP9MhUpyU`. Keep only as a rollback source; do not use it for new decks.
+- Neutral seed image: `MAHP9ae86Fw` (`Hello Agency AI-ready square image placeholder`).
+- Verified workflow test: `DAHP9Y5z9a4`.
+
+Treat IDs returned by an editing transaction as session data. Rediscover element IDs after copying pages or changing structure.
+
+## Workflow
+
+### Phase 1: content deck
+
+1. Convert the brief into a concise narrative, full slide plan, and complete draft copy. State any major content assumptions.
+2. Select the smallest useful set of master pages using `layout-catalog.md`. Pages 1–3 are instructions. Pages 4–7 are usable client openers. Pages 68–75 are sustainability references and should be used only when relevant. Page 76 is a restricted offer layout. Always include page 77 as the final closing slide.
+3. Copy the selected pages plus page 77 from `DAHP_2UkSqc` into a new design, preserving page 77 as the last page. Treat the closing slide as mandatory and normally additional to the requested narrative slide count. Never alter either master while producing a project deck.
+4. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills from the transaction response.
+5. Record each target text element's original regions, formatting hierarchy, position, dimensions, and relationship to neighboring text boxes before editing.
+6. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
+7. Compare post-edit text geometry with the original. Correct overflow, collisions, early line breaks, unresolved placeholders, and hierarchy regressions.
+8. Render and visually inspect every page. At this stage judge narrative, wording, slide order, emphasis, text fit, and layout; seeded image frames may remain as neutral placeholders.
+9. Show the complete content-deck previews or direct Canva link and obtain explicit content approval.
+10. Commit the content transaction only after approval. Return the saved Canva link and treat this version as the content checkpoint.
+
+### Phase 2: imagery and visual polish
+
+11. Begin only after the content deck has been approved and committed, unless the user explicitly requests a single combined pass.
+12. Infer the required imagery directly from the approved deck copy. Use relevant user-provided images already present in the conversation or Canva Uploads; generate the remaining visuals from slide context. Do not ask a generic “do you have images?” question.
+13. Define every slot's narrative role, subject, mood, aspect ratio, focal placement, and source.
+14. Reuse relevant files already present in Canva Uploads. Upload selected user and generated images to Canva Uploads before opening the image-edit transaction when possible. Use Canva MCP upload for assets already available at an authorized public HTTPS URL; use a supported direct Canva upload path for local files.
+15. Start a fresh editing transaction on the saved content deck. Rediscover all text and fill element IDs; do not reuse IDs from the content transaction.
+16. Replace images with `update_fill` on existing editable frames. Identify AI-ready image slots as editable fills whose current `asset_id` is `MAHP9ae86Fw`. In V2, parse each slot's `HA_V2|...` alt text for layout, slot, role, aspect ratio, frame style, and foreground-layer warnings.
+17. Review every changed page thumbnail or browser screenshot. Check crop, frame styling, overlays, layer order, image relevance, and visual consistency.
+18. Correct every weak image match, bad crop, hidden foreground element, or visual inconsistency before showing the visual draft.
+19. Show the visual previews and obtain explicit approval before committing the image transaction.
+20. Commit only after approval. Return the final direct Canva link.
+
+## Image replacement rules
+
+- Use `update_fill`; do not simulate a frame by inserting a rectangular overlay.
+- Before replacing images on a page containing multiple media assets, inspect all current page assets with `get_assets` and show every returned thumbnail.
+- Preserve the original frame's position, dimensions, crop behavior, corner rounding, stroke, rotation, transparency, and mask.
+- Keep labels, text boxes, badges, icons, annotations, and decorative vectors above the image.
+- Do not replace non-editable decorative images merely because they share the page with a seed frame.
+- Use descriptive alt text for real content images.
+- Before replacing a V2 seed, read its structured alt text. Preserve the declared narrative role and frame/layer constraints when writing the real image alt text.
+- Upload only images already available at a public HTTPS URL through Canva's URL uploader. For local or private files, use a direct platform upload path or browser-assisted upload; never publish private files to create a temporary URL.
+
+## Image planning
+
+- Do not generate or source presentation imagery during Phase 1 unless the user explicitly requests a combined pass.
+- Base the image plan on the approved and saved content deck, not on an early outline that may still change.
+- Infer image needs from the written presentation, not from generic moodboard assumptions.
+- Decide image direction slide by slide. A strategy slide, case-study slide, team slide, process slide, and full-bleed opener may require different subjects and compositions.
+- Prefer a user's own relevant image over generation. Use ImageGen to fill gaps or create scenes the user did not provide.
+- Allow a mixed deck: user photography for real people, places, products, or projects; generated mood images for conceptual, atmospheric, or supporting visuals.
+- Do not ask for a separate visual brief when the topic, mood, and required subject are already clear from the deck copy.
+- Ask a focused follow-up only when generating without clarification could introduce the wrong person, product, location, cultural context, or regulated claim.
+- Do not default to web-sourced images unless the user explicitly requests image search.
+- Treat an explicit request to upload the selected files to the user's Canva account as authorization to place them in Canva Uploads. Do not create a public temporary host for local or private files.
+
+## MCP-invisible frame recovery
+
+Use this only if an expected frame is absent from the transaction's fills.
+
+1. Open the copied design in a controlled browser session.
+2. Navigate to a page containing a working seeded frame and select the seed directly on the canvas.
+3. Copy the selected image, navigate to the affected page, paste it, and drag it into the center of the original cloud-and-grass frame until Canva snaps it into the frame.
+4. Confirm that the landscape placeholder disappears and that borders, rounding, crop, and foreground layers remain intact.
+5. Wait for Canva's `All changes saved` state.
+6. Start a fresh MCP editing transaction and verify that the recovered frame now appears as an editable fill with seed asset `MAHP9ae86Fw`.
+
+The cloud-and-grass artwork is Canva's empty-frame indicator, not meaningful content.
+
+## Text rules
+
+- Treat the source rich-text regions as a formatting template. Preserve which line or phrase is bold, regular, smaller, uppercase, colored, or emphasized.
+- Treat any element with more than one returned region as `format_text`-protected. Never call whole-element `format_text` on it, including seemingly harmless font-size or line-height changes.
+- When one element contains differently formatted regions, use targeted `find_and_replace_text` operations for each original region whenever possible. Avoid replacing the entire element with `replace_text`, because that can flatten mixed formatting.
+- Replace every semantic placeholder region, including bold labels such as `bodytext 1`. Preserving a region's formatting does not mean preserving its placeholder copy.
+- On V2 master pages 20 and 21, use the ordinary 40 pt, bold statement text box for the emphasized message. Edit or replace that text box directly; do not use the pink/yellow highlight rectangles as text anchors and do not automatically reposition or resize those rectangles. Treat highlight placement as optional manual final polish after the copy and layout are approved.
+- Keep card-label patterns intact. If the original has a bold primary line and a regular secondary line, the replacement must keep the same two-level hierarchy.
+- Keep existing font sizes whenever the new copy fits.
+- Prefer left alignment. Allow centered alignment only where the chosen layout already uses it.
+- Treat section-divider layouts derived from master pages 8–11 as a mandatory two-axis centered exception: the title element itself, not merely its paragraph alignment, must be centered on the full 1920 x 1080 slide regardless of title length or line count. Horizontally use the symmetric title band x=100, width=1720 and centered paragraph alignment. After every text replacement or formatting change, read the element's returned rendered height and set `top=(1080-height)/2`; verify `left+width/2=960` and `top+height/2=540`. Canva MCP does not support vertical element resize, so never try to force a title height: adjust font size or line height if needed, read the new height, and reposition again. If the centered block would collide with the logo or subtitle, reduce typography and recenter instead of offsetting the title away from the slide center.
+- Never justify paragraphs.
+- Match exact element IDs when placeholder strings repeat across a page; avoid broad find-and-replace operations that may affect unrelated elements.
+- Autofill labels are optional optimization only. Canva may reject new labels near its dataset ceiling, and editing transactions do not reliably expose existing labels. Resolve text roles from the V2 layout catalog, page-local geometry, region structure, and visible placeholder text; never make successful autofill-label lookup a prerequisite.
+- Before QA, search every used page for unresolved production placeholders such as `bodytext`, `Lorem ipsum`, `click to add`, `Add description`, and `Title`. Replace them region by region unless the brief explicitly requires placeholder content.
+- Do not classify an empty-region `SHAPE` as irrelevant merely because MCP exposes no text. Visually inspect it: the shape may contain a styled headline, highlight, badge, number, or label that requires browser-assisted editing.
+
+## Text-fit correction order
+
+After replacement, compare each text box's `top`, `left`, `width`, and `height` with the pre-edit values and neighboring boxes.
+
+1. Shorten or edit the copy without losing the intended message.
+2. If unused horizontal space exists, widen the text box to the layout's safe boundary before reducing type. Preserve column gutters, image margins, card padding, and separator endpoints.
+3. Reduce the affected headline or body font size modestly while preserving the original hierarchy.
+4. Move the following text box downward when the layout has sufficient unused space and the original alignment can be retained.
+5. Reduce body size or line height slightly when that produces a cleaner result than moving elements.
+6. Choose a more suitable master layout if the content still does not fit.
+
+Do not allow a headline's bottom edge (`top + height`) to reach or pass the next text box's top edge. Preserve the original visual gutter whenever possible. Never accept a slide merely because the editing operation returned `success`.
+
+For standard 1920×1080 title layouts, use the tested safety profiles in `text-risk-inventory.md`. A title that grows from one line to two must trigger a fresh geometry check against separators, subtitles, and the first content row.
+
+On layouts where a top-row card or milestone unnecessarily constrains the headline, prefer converting the title into a full-width top band and move the conflicting group downward as a unit. Do not move only the label or only its badge.
+
+For master page 29 and project copies derived from it, treat the four right-side milestones as one distribution system. A headline-width, headline-wrap, subtitle, or image-top change can leave the milestones uneven even when no elements overlap. After any such change, redistribute the four milestone anchors evenly between the first and last approved positions; move each outer number circle, inner number, and mixed-format text box together. Recheck the rendered slide after text replacement because different body heights can make equal anchor spacing look uneven.
+
+## QA checklist
+
+- Confirm every requested operation reports `success`.
+- During Phase 2, confirm no intended image slot remains on `MAHP9ae86Fw` unless the brief intentionally leaves it empty. Seed frames are expected during Phase 1 content review.
+- In the V2 master and untouched V2 copies, confirm every seed fill exposes an `HA_V2|` alt text with a page-local unique slot number. Treat page 53 as `model-visual`, not as a generic mood photo.
+- Inspect representative crops for portrait, landscape, collage, full-bleed, rounded-card, annotated-image, and small-logo frames.
+- Confirm every image supports the specific slide message rather than merely matching the overall topic.
+- Confirm user images and generated images feel like one coherent visual system.
+- Confirm generated images contain no unintended text, logos, or watermarks and remain usable under the slide's crop.
+- Check that foreground labels and decorations remain visible above images.
+- Check that no text boxes overlap and that the original gutters between headline, subtitle, and body remain visually credible.
+- On page-29-style image-plus-four-milestone layouts, confirm the four number-circle anchors are evenly distributed and that every circle remains vertically aligned with its own text block after headline edits.
+- On every section divider, confirm the title element's geometric center is `(960, 540)` within a small rounding tolerance after wrapping or font-size correction. Centered paragraph alignment alone is insufficient. Re-read the rendered height and reposition vertically after every content or typography change; do not allow the general left-alignment rule to override this layout family.
+- Check whether an unexpectedly early line break is caused by an unnecessarily narrow text box. Do not treat font-size reduction as the default fix when safe horizontal space is available.
+- Confirm that no unresolved template strings remain on used pages, especially bold `bodytext` labels in multi-region elements.
+- Check that text stays inside its original bounds without aggressive type shrinking.
+- Compare multi-region elements with the master and confirm that bold/regular, size, color, and line-level emphasis were not flattened.
+- On pages derived from V2 master pages 20–21, confirm the emphasized statement remains an ordinary editable bold text box with the master geometry; ignore the two colored highlight rectangles during automated QA unless the user explicitly asks to place them.
+- Screenshot every page whose headline, body length, mixed formatting, or text-box position changed. Inspect the rendered slide rather than relying only on operation status.
+- Compare high-risk pages side by side with the corresponding master layout: long headlines, image captions, full-bleed copy cards, dense grids, and annotated images.
+- Retrieve a thumbnail for every changed page, not only the first page returned by the editing operation.
+- Keep the transaction open until the user approves; then commit or explicitly cancel it.
+
+## Proven capability
+
+The workflow was validated by copying eight representative master pages, replacing 35 seeded frames with six real photos, applying 33 text/title edits, retrieving all eight page previews, and committing the result successfully.
