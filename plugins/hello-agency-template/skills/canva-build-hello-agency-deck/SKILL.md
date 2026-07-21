@@ -12,11 +12,14 @@ Create project decks from the AI-ready master while preserving the original layo
 - Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. The distributed plugin bundles the Canva connector metadata and requests authentication on install through its marketplace policy. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
 - Original brand template: `EAGz36qlWxA`. Never edit it.
 - AI-ready master V2: `DAHP_2UkSqc` (`Hello Agency – AI Ready Master V2`), currently 66 pages. Use this for new project decks.
+- Shared Canva folder: `FAHQAkWUl2U` (`Hello Agency – AI Masters`), https://www.canva.com/folder/FAHQAkWUl2U. The canonical V2 master is stored here for team-wide discovery.
 - Legacy AI-ready master: `DAHP9MhUpyU`. Keep only as a rollback source; do not use it for new decks.
 - Neutral seed image: `MAHP9ae86Fw` (`Hello Agency AI-ready square image placeholder`).
 - Verified workflow test: `DAHP9Y5z9a4`.
 
 Treat IDs returned by an editing transaction as session data. Rediscover element IDs after copying pages or changing structure.
+
+At the start of a new installation's first deck task, verify `DAHP_2UkSqc` with `get_design`. If direct lookup fails or the title/page count does not match, list designs in folder `FAHQAkWUl2U`, select the exact title `Hello Agency – AI Ready Master V2`, confirm that it has 66 pages, and use the returned current design ID. Do not substitute the original brand template.
 
 ## Workflow
 

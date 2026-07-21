@@ -50,7 +50,9 @@
 ## Verified identifiers
 
 - AI-ready master V2 design: `DAHP_2UkSqc`
+- Shared Canva folder: `FAHQAkWUl2U` (`Hello Agency – AI Masters`), https://www.canva.com/folder/FAHQAkWUl2U
 - Legacy master design: `DAHP9MhUpyU`
 - Neutral seed asset: `MAHP9ae86Fw`
 - V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure was re-audited on 2026-07-21.
+- On a newly installed machine, verify the canonical design by ID first. If unavailable, list the shared folder and resolve the exact 66-page title `Hello Agency – AI Ready Master V2`; never fall back to a similarly named copy without checking its page count.
 - Use `layout-catalog.md` and `frame-inventory.md` as the current page map. The older workspace placeholder manifest uses pre-V2 page numbering and is geometry evidence only.
