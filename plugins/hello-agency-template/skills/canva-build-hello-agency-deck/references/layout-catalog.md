@@ -37,7 +37,8 @@ For the first two families, select light or dark background first, then icon or 
 | 26 | Hero image plus four milestones | guarded | Process, chronology, proof points | Title width 1400 px. Keep milestone anchors at y=220, 446.67, 673.33, 900 and move each circle/number/text group together. |
 | 27 | Narrative plus five arrows | guarded | Principles or steps | Title width 993 px; keep five right-side title/body pairs evenly distributed. |
 | 28 | Narrow left text plus wide right image | guarded | Case study/evidence | Title width 512 px. Check headline/body gutter and the right-image column clearance. |
-| 29–31 | Text plus right image/media | guarded | Case study, CTA, media | Title width 848 px. Page 31 has foreground play/icon layers. |
+| 29, 31 | Text plus right image/media | guarded | Case study, CTA, media | Title width 848 px. Page 31 has foreground play/icon layers. |
+| 30 | `HA_HERO_IMAGE_LEFT` — mirrored hero | guarded | Case study/evidence needing a left-side subject or right-side copy safe zone | Image begins at x=100; title band begins at x=972 and body/source fields at x=1117. Geometry overrides the legacy seed alt-text orientation. |
 | 32–36 | Moodboards, 5–9 images | guarded | Visual direction | Use structured slot roles. Preserve page 34 icons, page 35 attribute labels, and page 36 copy block above/between frames. |
 | 37–39 | Copy plus four-image grid | guarded | Campaign/content examples | Title width 848 px. On page 38, center each KPI value and label on the same geometric axis; preserve page 39 foreground decorative icon. |
 | 40–42 | Full-bleed image with copy card | guarded | Opener or manifesto | Replace only the background frame. Keep copy card, border, rounding, and text above the image. Page 40 title/body width is 410 px. |
@@ -50,7 +51,8 @@ For the first two families, select light or dark background first, then icon or 
 | 52–54 | Competitor/Needswheel diagrams | restricted | Model and competitor mapping | Page 52 contains five logo slots connected to the diagram. Preserve connectors and two-level Censydiam label. |
 | 55 | Simple timeline | guarded | Five milestones | Title 1720 px; move every date/marker/body group together. |
 | 56 | Dated timeline | guarded | Five dated milestones | Title 1200 px. Preserve number, ordinal suffix, and month rich-text regions separately. |
-| 57–58 | Gantt/table | restricted | Detailed schedule or table | Large numbers of shape-backed cells; only use with closely matching row/column structure and full-page screenshot QA. On page 57, headers/tasks are table text cells and pink durations are separate movable/resizable shapes snapped to the 16-week grid. |
+| 57 | `HA_GANTT_16_WEEK` | restricted | Detailed four-month schedule | Headers/tasks are table text cells and pink durations are separate movable/resizable shapes snapped to the 16-week grid. |
+| 58 | `HA_RESEARCH_EVIDENCE_MATRIX` | guarded | Source log, database research, preliminary trademark screening | Four semantic columns: database, query, territory/Nice class, date/result. Preserve the source/date/caveat subtitle and duplicate the page when more evidence rows are needed. |
 | 59–60 | Top-performing posts | guarded | Social/content results | Three image slots. Preserve number badges on 59 and statistics overlay cards on 60 above each image. |
 | 61–64 | KPI/overview variants | guarded | Performance summary | Headline width 1720 px. Keep metric cards aligned; preserve decorative arrows/icons above cards. |
 | 65 | Commercial offer table | restricted | Pricing/offer | Use only for an explicit offer request. Preserve table structure, currency emphasis, and right-side explanatory column. |

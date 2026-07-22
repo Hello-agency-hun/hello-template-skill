@@ -51,6 +51,8 @@
 - Missing image autofill labels do not imply that nearby text is unimportant. Inspect empty-region shapes visually before classifying them as decorative.
 - Empty-region shapes may also encode functional data, such as the pink duration bars on page 57. Preserve their layer order and edit their position/width as schedule geometry rather than treating them as decorative fills.
 - Page 23 is a repeatable four-item sequence. When content exceeds four items, duplicate the full page and continue the numbering while preserving every badge/text group and the title/separator geometry.
+- Page 30 is the mirrored hero-safe-zone variant: preserve its image-left/text-right geometry even though the seed image's legacy alt text may still describe the former right-image orientation.
+- Page 58 is the dedicated research-evidence matrix. Treat its table cells as semantic evidence fields and pair them with a validated research-provenance record.
 
 ## Semantic contracts
 
@@ -68,6 +70,6 @@ Choose layouts by semantic contract and capacity, not by apparent empty space. I
 - Shared Canva folder: `FAHQAkWUl2U` (`Hello Agency – AI Masters`), https://www.canva.com/folder/FAHQAkWUl2U
 - Legacy master design: `DAHP9MhUpyU`
 - Neutral seed asset: `MAHP9ae86Fw`
-- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure and page-17/18 emphasis-layer geometry were re-audited on 2026-07-22.
+- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure, page-17/18 emphasis-layer geometry, page-30 mirrored hero, and page-58 research matrix were re-audited on 2026-07-22.
 - On a newly installed machine, verify the canonical design by ID first. If unavailable, list the shared folder and resolve the exact 66-page title `Hello Agency – AI Ready Master V2`; never fall back to a similarly named copy without checking its page count.
 - Use `layout-catalog.md` and `frame-inventory.md` as the current page map. The older workspace placeholder manifest uses pre-V2 page numbering and is geometry evidence only.

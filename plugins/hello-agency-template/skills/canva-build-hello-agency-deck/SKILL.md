@@ -1,11 +1,11 @@
 ---
 name: canva-build-hello-agency-deck
-description: Build, populate, edit, and visually QA Hello Agency presentations in Canva from a brief or outline using the AI-ready master. Use for pitch decks, project presentations, strategy decks, case studies, moodboards, two-phase content-first deck creation, context-derived slide imagery, user-uploaded photos, ImageGen mood images, master-layout selection, rich-text preservation, text-fit correction, frame fidelity, layers, or browser-assisted frame recovery.
+description: Build, populate, edit, resume, and visually QA Hello Agency presentations in Canva from a brief or outline using the AI-ready master. Use for pitch decks, project presentations, strategy decks, research evidence, case studies, moodboards, two-phase content-first deck creation, context-derived slide imagery, user-uploaded photos, ImageGen mood images, master-layout selection, rich-text preservation, text-fit correction, frame fidelity, layers, or browser-assisted frame recovery.
 ---
 
 # Build a Hello Agency Canva deck
 
-Create project decks from the AI-ready master while preserving the original layout system. Read [references/template-system.md](references/template-system.md), [references/layout-catalog.md](references/layout-catalog.md), and [references/layout-manifest.json](references/layout-manifest.json) before planning or editing. Read [references/capacity-contracts.md](references/capacity-contracts.md) before writing final slide copy. Read [references/frame-inventory.md](references/frame-inventory.md) when selecting image-heavy layouts or diagnosing missing fills. Read [references/text-risk-inventory.md](references/text-risk-inventory.md) before editing mixed-format text, long slide titles, highlighted headlines, captions, or dense text cards. Read [references/emphasis-highlights.md](references/emphasis-highlights.md) whenever a project uses master page 17 or 18. Read [references/mood-imagery.md](references/mood-imagery.md) when Phase 2 begins. Read [references/project-state.md](references/project-state.md) for resumable project state, transaction checkpoints, semantic QA, and insertion workflows.
+Create project decks from the AI-ready master while preserving the original layout system. Read [references/template-system.md](references/template-system.md), [references/layout-catalog.md](references/layout-catalog.md), and [references/layout-manifest.json](references/layout-manifest.json) before planning or editing. Read [references/capacity-contracts.md](references/capacity-contracts.md) before writing final slide copy. Read [references/frame-inventory.md](references/frame-inventory.md) when selecting image-heavy layouts or diagnosing missing fills. Read [references/text-risk-inventory.md](references/text-risk-inventory.md) before editing mixed-format text, long slide titles, highlighted headlines, captions, or dense text cards. Read [references/emphasis-highlights.md](references/emphasis-highlights.md) whenever a project uses master page 17 or 18. Read [references/mood-imagery.md](references/mood-imagery.md) when Phase 2 begins. Read [references/project-state.md](references/project-state.md) and [references/operation-log.schema.json](references/operation-log.schema.json) for resumable batches, transaction checkpoints, expiry recovery, semantic QA, and insertion workflows. Read [references/research-provenance.schema.json](references/research-provenance.schema.json) for any research-backed claim or official logo, and apply [references/policy-checklist.md](references/policy-checklist.md) before publishing. Read [references/design-tokens.md](references/design-tokens.md), [references/master-gap-register.md](references/master-gap-register.md), and [references/regression-test.md](references/regression-test.md) during preflight and final QA.
 
 ## Canonical Canva objects
 
@@ -41,13 +41,15 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 5. Draft complete copy against the capacity contract before copying pages. Estimate Hungarian character and line counts, keep normal body copy at 17 pt or above, and split or change layouts when capacity is exceeded. Prefer more slides over smaller type. Never use `KEY_VISUAL` or divider layouts to absorb detailed explanation.
 6. Select the smallest useful set of compatible master pages. Pages 1–64 are reusable according to their catalog tier; page 65 is restricted to explicit offer requests. Add page 66 only for `standalone_deck` or when explicitly requested.
 7. Copy the selected pages from `DAHP_2UkSqc` into a new design. Preserve page 66 as the last page when used. Never alter either master while producing a project deck.
-8. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills and persist the transaction state described in `project-state.md`.
-9. Record each target text element's original regions, formatting hierarchy, position, dimensions, capacity, and relationship to neighboring elements before editing.
-10. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
-11. Compare post-edit text geometry with the original. Correct overflow, collisions, early line breaks, unresolved placeholders, and hierarchy regressions. On page-17/18-derived layouts, finalize the bold statement first, then fit the existing purple and yellow background shapes to two deliberate single-line emphasis phrases using `emphasis-highlights.md`.
-12. Render and visually inspect every changed page. At this stage judge narrative, wording, slide order, emphasis, text fit, and layout function; seeded image frames may remain as neutral placeholders. Build a contact sheet or complete preview set and an issue list.
-13. Show the content-deck QA package and obtain explicit content approval.
-14. Commit the content transaction only after approval. Return the saved Canva link and record this version as the content checkpoint.
+8. Split edits into short logical batches before opening Canva: content replacement, text-fit correction, image replacement, and structural page operations are separate batches. Write a replayable operation manifest for each batch before execution, including operation order, page ID, element ID, old value, new value, asset ID when relevant, and preconditions.
+9. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills and persist the transaction state described in `project-state.md`. Detect expiry from an invalid transaction ID, closed status, or server failure after a previously valid transaction. On expiry, start a fresh transaction, rediscover element IDs, compare preconditions, and replay only operations not proven committed.
+10. Record each target text element's original regions, formatting hierarchy, position, dimensions, capacity, and relationship to neighboring elements before editing.
+11. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
+12. Compare post-edit text geometry with the original. Correct overflow, collisions, early line breaks, unresolved placeholders, and hierarchy regressions. On page-17/18-derived layouts, finalize the bold statement first, then fit the existing purple and yellow background shapes to two deliberate single-line emphasis phrases using `emphasis-highlights.md`.
+13. Render and visually inspect every changed page. At this stage judge narrative, wording, slide order, emphasis, text fit, and layout function; seeded image frames may remain as neutral placeholders. Build a contact sheet or complete preview set and an issue list.
+14. Before any long user-feedback pause, either commit an approved batch or persist a fully reproducible draft with the complete operation manifest and preview evidence. Never leave the only recoverable state inside an open Canva transaction.
+15. Show the content-deck QA package and obtain explicit content approval.
+16. Commit the content transaction only after approval. Return the saved Canva link and record this version as the content checkpoint. Perform structural cleanup, page copying/insertion, and final page-order work in a later transaction; do not mix it into the content commit.
 
 ### Phase 2: imagery and visual polish
 
@@ -78,6 +80,7 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 - Do not generate or source presentation imagery during Phase 1 unless the user explicitly requests a combined pass.
 - Base the image plan on the approved and saved content deck, not on an early outline that may still change.
 - Before generation, create a deck-wide shot list and asset registry. For every frame record the slide purpose, `layout_id`, frame/element ID, slot role, exact aspect ratio, focal point, required negative space, prompt or source, generation job ID, Canva asset ID, license/source, crop-QA status, and whether repetition is allowed.
+- Treat generation as a resumable queue, not a monolithic run. Persist one job per slot with `queued`, `running`, `succeeded`, `failed`, `rate_limited`, or `placed`; record attempt count, provider job ID, output path/URL, Canva asset ID, and retry-after time. Resume only incomplete jobs, use exponential backoff for transient/rate-limit failures, and never regenerate a succeeded slot unless the user rejects it.
 - Treat non-logo image reuse as an error by default. Do not place the same mood asset in multiple visible frames, and avoid visually near-identical compositions across neighboring slides. Official logos and recurring brand assets are documented exceptions.
 - Infer image needs from the written presentation, not from generic moodboard assumptions.
 - Decide image direction slide by slide. A strategy slide, case-study slide, team slide, process slide, and full-bleed opener may require different subjects and compositions.
@@ -88,6 +91,13 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 - Do not default to web-sourced images unless the user explicitly requests image search.
 - Treat an explicit request to upload the selected files to the user's Canva account as authorization to place them in Canva Uploads. Do not create a public temporary host for local or private files.
 - Generate to the frame's documented ratio and focal safe zone. After insertion, judge the image in the final frame rather than as a standalone asset; reject crops that cut the subject or collide with text.
+
+## Research, evidence, and official logos
+
+- Every externally sourced claim must carry source URL or database name, exact query/search terms, access date, territory, Nice class when relevant, search type, result summary, and caveat. Persist these fields with `research-provenance.schema.json`; do not rely on slide copy as the only record.
+- Use V2 page 58 (`HA_RESEARCH_EVIDENCE_MATRIX`) for structured research evidence. Its table is designed for database, query, territory/Nice class, and date/result records; the subtitle carries the source/date/caveat rule. Duplicate the page when evidence exceeds the available rows instead of shrinking text.
+- Official logos must come from the rights holder, an official registry, the user's approved assets, or another explicitly recorded authoritative source. Never generate a logo with ImageGen. Record source and approval status in the provenance manifest.
+- Separate facts from interpretations. Mark inferred positioning, estimated market claims, and preliminary trademark screening as caveated analysis; never present them as legal clearance.
 
 ## MCP-invisible frame recovery
 
@@ -197,6 +207,8 @@ On V2 master page 57, the month headers and first-column task names are editable
 - Keep the transaction open until the user approves; then commit or explicitly cancel it. Never claim `saved`, `complete`, or `merged` while project state is `draft` or `awaiting_approval`.
 - For an inserted chapter, verify the destination position, final page count, page order, and preservation of the destination deck's own closing slide.
 - When a filesystem project manifest exists, run `python scripts/validate_project_state.py <manifest.json>` before declaring the deck final. Resolve every error; warnings require an explicit documented decision.
+- Run the compact regression suite in `references/regression-test.md` after any master/skill change and before team publication. A simulated transaction-expiry case must replay to the same final state without duplicated edits or lost pages.
+- Produce a project-end learning report with layouts used, capacity exceptions, failed/replayed batches, image-generation retries, unresolved master gaps, user corrections, and recommended updates. Keep project-specific facts out of the reusable skill unless they generalize.
 
 ## Proven capability
 

@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "master": {
     "design_id": "DAHP_2UkSqc",
     "title": "Hello Agency – AI Ready Master V2",
     "page_count": 66,
-    "compatibility": "2.1",
+    "compatibility": "2.2",
     "canvas": { "width": 1920, "height": 1080 },
     "neutral_seed_asset_id": "MAHP9ae86Fw"
   },
@@ -97,11 +97,26 @@
     },
     {
       "layout_id": "HA_CLAIM_PROOF_HERO",
-      "source_pages": [24, 26, 27, 28, 29, 30, 31],
+      "source_pages": [24, 26, 27, 28, 29, 31],
       "semantic_type": "CONTENT",
       "use": ["claim-plus-proof", "case-study", "method", "evidence"],
       "capacity": { "body_min_pt": 17 },
       "qa": ["respect_image_safe_zone", "preserve_foreground_layers"]
+    },
+    {
+      "layout_id": "HA_HERO_IMAGE_LEFT",
+      "source_pages": [30],
+      "semantic_type": "CONTENT",
+      "use": ["claim-plus-proof", "case-study", "method", "evidence"],
+      "capacity": { "body_min_pt": 17 },
+      "geometry": { "image_left": 100, "image_top": 89, "text_band_left": 972, "body_left": 1117 },
+      "element_roles": {
+        "title": "PBXcbHknCmNwWsKm-LB4tHwVTxBMpYhC0",
+        "body": "PBXcbHknCmNwWsKm-LBvp6CrYyCgxcgK5",
+        "source_or_cta": "PBXcbHknCmNwWsKm-LBDSKwlZGVylWzp9",
+        "hero_image": "PBXcbHknCmNwWsKm-LBtztYPhPCJRBffc"
+      },
+      "qa": ["geometry_overrides_legacy_alt_orientation", "respect_right_text_safe_zone", "preserve_frame_style"]
     },
     {
       "layout_id": "HA_PROCESS_WITH_IMAGES",
@@ -149,11 +164,26 @@
     },
     {
       "layout_id": "HA_GANTT_16_WEEK",
-      "source_pages": [57, 58],
+      "source_pages": [57],
       "semantic_type": "CONTENT",
       "capacity": { "months": 4, "weeks": 16, "body_min_pt": 17 },
       "risk": "restricted",
       "qa": ["duration_shapes_align_to_grid", "full_page_preview"]
+    },
+    {
+      "layout_id": "HA_RESEARCH_EVIDENCE_MATRIX",
+      "source_pages": [58],
+      "semantic_type": "CONTENT",
+      "use": ["database-search", "trademark-screening", "research-provenance", "source-log"],
+      "capacity": { "columns": 4, "evidence_rows": 6, "body_min_pt": 17 },
+      "column_roles": ["database", "query", "territory_or_nice_class", "date_or_result"],
+      "element_roles": {
+        "title": "PB5jhdH8w65b6X12-LBMrd4WSD2HtyqBl",
+        "source_date_caveat": "PB5jhdH8w65b6X12-LBTfKGnVYpdG8gSS",
+        "table_prefix": "PB5jhdH8w65b6X12-LBSZ51gYPk3lKV1v-"
+      },
+      "overflow": { "strategy": "duplicate_page", "preserve_headers": true },
+      "qa": ["validate_research_provenance", "preserve_table_geometry", "full_page_preview"]
     },
     {
       "layout_id": "HA_PERFORMANCE",

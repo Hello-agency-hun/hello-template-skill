@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-provenance.schema.json",
+  "title": "Research evidence and official asset provenance",
+  "type": "object",
+  "required": ["record_id", "kind", "source_name", "accessed_at", "result", "caveat", "status"],
+  "properties": {
+    "record_id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["web_claim", "database_search", "trademark_screening", "official_logo", "user_asset"] },
+    "slide": { "type": ["integer", "null"], "minimum": 1 },
+    "source_name": { "type": "string", "minLength": 1 },
+    "source_url": { "type": ["string", "null"] },
+    "query": { "type": ["string", "null"] },
+    "accessed_at": { "type": "string", "format": "date" },
+    "territory": { "type": ["string", "null"] },
+    "nice_classes": { "type": "array", "items": { "type": "string" } },
+    "search_type": { "type": ["string", "null"] },
+    "result": { "type": "string", "minLength": 1 },
+    "caveat": { "type": "string" },
+    "status": { "enum": ["draft", "verified", "approved", "rejected"] },
+    "official_asset": { "type": "boolean" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["database_search", "trademark_screening"] } } },
+      "then": { "required": ["query", "territory", "search_type"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "official_logo" } } },
+      "then": { "required": ["source_url", "official_asset"] }
+    }
+  ],
+  "additionalProperties": true
+}

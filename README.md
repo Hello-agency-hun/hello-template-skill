@@ -15,6 +15,8 @@ A bővítmény megtanítja a Codexnek, hogy:
 - mikor kell egy hosszú tartalmat több diára bontani;
 - hogyan tegye a képeket a Canva frame-ekbe;
 - hogyan ellenőrizze, hogy semmi nem csúszott-e össze;
+- hogyan folytassa biztonságosan a munkát, ha egy hosszú Canva-szerkesztés megszakad vagy lejár;
+- hogyan rögzítse a kutatási forrásokat, kereséseket és jogi caveatokat;
 - mikor kérjen jóváhagyást mentés előtt.
 
 Ez nem egy külön prezentációs program. A Codex dolgozik, a kész prezentáció pedig a Canvában jelenik meg.
@@ -128,6 +130,7 @@ Csak a tartalom elfogadása után a Codex:
 - **A Codex sokat gondolkodik vagy több ellenőrzést futtat:** ez azért van, mert a diák elcsúszását próbálja megelőzni.
 - **Placeholder kép látható:** a tartalmi körben ez szándékos.
 - **A Codex mentési engedélyt kér:** ez biztonsági lépés. A Canva-módosítások addig csak draftok.
+- **Lejárt a Canva-szerkesztés:** a skill a mentett műveleti lista alapján új tranzakcióban folytatja, és ellenőrzi, hogy semmi ne kerüljön be kétszer.
 - **Új taskot kér:** a frissen telepített vagy frissített pluginok egy régi beszélgetésben nem mindig töltődnek be.
 - **Megnyílik a böngésző:** néhány Canva-művelethez vagy belépéshez erre szükség lehet.
 - **A prezentáció több oldalas lesz a kértnél:** hosszú tartalomnál a skill inkább új diát használ, mint olvashatatlanul kicsi betűt.
@@ -199,6 +202,7 @@ Ezután indítsd újra a Codexet, és nyiss új taskot.
 - A `canva-build-hello-agency-deck` prezentációkészítő skillt.
 - A Hello Agency layoutkatalógust és gépi layoutmanifestet.
 - Szövegkapacitási, rétegzési, képkezelési és vizuális QA-szabályokat.
+- Megszakítás után visszajátszható Canva-műveleti naplót, kutatási provenance-sémát és regressziós tesztet.
 - A kötelező Canva connector beállítását.
 
 Normál használathoz nem kell külön Pythont, Node.js-t vagy más fejlesztői csomagot telepíteni.
