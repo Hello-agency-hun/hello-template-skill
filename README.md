@@ -14,6 +14,7 @@ A bővítmény megtanítja a Codexnek, hogy:
 - hogyan őrizze meg a félkövér kiemeléseket, kereteket és rétegeket;
 - mikor kell egy hosszú tartalmat több diára bontani;
 - hogyan tegye a képeket a Canva frame-ekbe;
+- hogyan kezelje az infografikákat képként, megfelelő teljes képes vagy szöveg–kép layoutban;
 - hogyan ellenőrizze, hogy semmi nem csúszott-e össze;
 - hogyan folytassa biztonságosan a munkát, ha egy hosszú Canva-szerkesztés megszakad vagy lejár;
 - hogyan rögzítse a kutatási forrásokat, kereséseket és jogi caveatokat;

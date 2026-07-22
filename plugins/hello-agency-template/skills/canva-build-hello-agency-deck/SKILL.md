@@ -1,6 +1,6 @@
 ---
 name: canva-build-hello-agency-deck
-description: Build, populate, edit, resume, and visually QA Hello Agency presentations in Canva from a brief or outline using the AI-ready master. Use for pitch decks, project presentations, strategy decks, research evidence, case studies, moodboards, two-phase content-first deck creation, context-derived slide imagery, user-uploaded photos, ImageGen mood images, master-layout selection, rich-text preservation, text-fit correction, frame fidelity, layers, or browser-assisted frame recovery.
+description: Build, populate, edit, resume, and visually QA Hello Agency presentations in Canva from a brief or outline using the AI-ready master. Use for pitch decks, project presentations, strategy decks, research evidence, case studies, moodboards, infographics, two-phase content-first deck creation, context-derived slide imagery, user-uploaded photos, ImageGen mood images, master-layout selection, rich-text preservation, text-fit correction, frame fidelity, layers, or browser-assisted frame recovery.
 ---
 
 # Build a Hello Agency Canva deck
@@ -91,6 +91,14 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 - Do not default to web-sourced images unless the user explicitly requests image search.
 - Treat an explicit request to upload the selected files to the user's Canva account as authorization to place them in Canva Uploads. Do not create a public temporary host for local or private files.
 - Generate to the frame's documented ratio and focal safe zone. After insertion, judge the image in the final frame rather than as a standalone asset; reject crops that cut the subject or collide with text.
+
+## Infographics as image assets
+
+- Treat every infographic, diagrammatic visual, data illustration, and similar composed graphic as an image asset. Do not rebuild it from loose Canva shapes and text inside the project slide unless the user explicitly requests an editable native diagram.
+- If the infographic is the slide's primary message, select a layout with one full-slide or near-full-slide image frame. If explanatory copy must remain visible, select a split layout with text on the left and one image frame on the right; do not float the infographic over an unrelated content layout.
+- Design or export the infographic for the selected frame's exact aspect ratio and intended display size. Keep labels, legends, axes, and important marks inside a crop-safe margin. Add padding to the source graphic or choose a better-matching layout instead of cropping off information or distorting the asset.
+- Upload and place the infographic exactly like any other image: register its source, use `update_fill` on the existing frame, and preserve frame position, dimensions, mask, border, rounding, crop behavior, and foreground layers.
+- Verify the infographic at final slide scale. All embedded text must remain readable, data and labels must be accurate, and no essential content may sit beneath slide text, badges, icons, or frame edges. If it cannot pass at normal presentation viewing size, simplify it, enlarge the image area, or split it across slides.
 
 ## Research, evidence, and official logos
 
@@ -187,6 +195,7 @@ On V2 master page 57, the month headers and first-column task names are editable
 - Confirm every image supports the specific slide message rather than merely matching the overall topic.
 - Confirm user images and generated images feel like one coherent visual system.
 - Confirm generated images contain no unintended text, logos, or watermarks and remain usable under the slide's crop.
+- Confirm every infographic is placed in an intentional full-image or text-left/image-right frame, preserves its aspect ratio, keeps all labels inside the crop-safe area, and remains readable at final slide scale.
 - Check that foreground labels and decorations remain visible above images.
 - Check that no text boxes overlap and that the original gutters between headline, subtitle, and body remain visually credible.
 - On page-26-style image-plus-four-milestone layouts, confirm the four number-circle anchors are evenly distributed and that every circle remains vertically aligned with its own text block after headline edits.
