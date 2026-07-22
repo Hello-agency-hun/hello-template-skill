@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-manifest.schema.json",
+  "title": "Hello Agency presentation project state",
+  "type": "object",
+  "required": ["project_id", "mode", "master", "status", "slides", "assets", "transaction", "operation_batches", "transaction_history", "generation_jobs", "research"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["standalone_deck", "insertable_chapter"] },
+    "master": {
+      "type": "object",
+      "required": ["design_id", "compatibility"],
+      "properties": {
+        "design_id": { "const": "DAHP_2UkSqc" },
+        "compatibility": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "status": { "enum": ["preflight", "narrative_approved", "content_draft", "awaiting_content_approval", "content_committed", "visual_draft", "awaiting_visual_approval", "committed", "merged", "cancelled"] },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["purpose", "semantic_type", "layout_id", "selection_rationale", "qa_decision"],
+        "properties": {
+          "purpose": { "type": "string" },
+          "semantic_type": { "enum": ["CLIENT_OPENER", "MAIN_SECTION_DIVIDER", "SECTION_TRANSITION", "KEY_VISUAL", "CONTENT", "CLOSER"] },
+          "layout_id": { "type": "string", "pattern": "^HA_" },
+          "source_page": { "type": "integer", "minimum": 1, "maximum": 66 },
+          "selection_rationale": { "type": "string" },
+          "body_font_pt": { "type": "number", "minimum": 17 },
+          "qa_decision": { "enum": ["keep", "revise", "merge", "remove", "pending"] },
+          "preview_verified": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide", "frame_id", "role", "repeat_allowed", "crop_qa"],
+        "properties": {
+          "slide": { "type": "integer", "minimum": 1 },
+          "frame_id": { "type": "string" },
+          "role": { "type": "string" },
+          "asset_id": { "type": "string" },
+          "source": { "type": "string" },
+          "repeat_allowed": { "type": "boolean" },
+          "crop_qa": { "enum": ["pending", "pass", "fail"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "transaction": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "transaction_id": { "type": ["string", "null"] },
+        "state": { "enum": ["none", "draft", "awaiting_approval", "committed", "expired", "replayed", "cancelled", "merged"] }
+      },
+      "additionalProperties": true
+    },
+    "operation_batches": {
+      "type": "array",
+      "items": { "$ref": "operation-log.schema.json" }
+    },
+    "transaction_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["transaction_id", "state", "batch_id"],
+        "properties": {
+          "transaction_id": { "type": "string", "minLength": 1 },
+          "replacement_transaction_id": { "type": ["string", "null"] },
+          "state": { "enum": ["open", "committed", "expired", "cancelled", "failed", "replayed"] },
+          "batch_id": { "type": "string", "minLength": 1 },
+          "opened_at": { "type": "string", "format": "date-time" },
+          "closed_at": { "type": ["string", "null"], "format": "date-time" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "generation_jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["job_key", "slide", "frame_id", "state", "attempts"],
+        "properties": {
+          "job_key": { "type": "string", "minLength": 1 },
+          "slide": { "type": "integer", "minimum": 1 },
+          "frame_id": { "type": "string", "minLength": 1 },
+          "state": { "enum": ["queued", "running", "succeeded", "failed", "rate_limited", "placed", "rejected"] },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "provider_job_id": { "type": ["string", "null"] },
+          "output": { "type": ["string", "null"] },
+          "asset_id": { "type": ["string", "null"] },
+          "retry_after": { "type": ["string", "null"], "format": "date-time" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "research": {
+      "type": "array",
+      "items": { "$ref": "research-provenance.schema.json" }
+    },
+    "insertion": { "type": ["object", "null"] },
+    "final_report": {
+      "type": ["object", "null"],
+      "properties": {
+        "layouts_used": { "type": "array", "items": { "type": "string" } },
+        "capacity_exceptions": { "type": "array", "items": { "type": "string" } },
+        "replayed_batches": { "type": "array", "items": { "type": "string" } },
+        "generation_retries": { "type": "integer", "minimum": 0 },
+        "unresolved_master_gaps": { "type": "array", "items": { "type": "string" } },
+        "user_corrections": { "type": "array", "items": { "type": "string" } },
+        "recommended_updates": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
