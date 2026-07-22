@@ -39,14 +39,28 @@
 ## Editability policy
 
 - The current V2 master has 66 pages. The former usage-guidance and sustainability-reference pages have been removed.
-- Pages 1–4 are client opener layouts and are valid project pages.
+- Pages 1–4 are one client-opener semantic family (`HA_CLIENT_OPENER`) expressed as light/dark and icon/no-icon visual variants.
+- Pages 5–8 are one main-section-divider family (`HA_MAIN_SECTION_DIVIDER`) expressed with the same visual variants. They are not alternate client openers and must not carry detailed content.
+- Pages 15–16 are lower-level section transitions (`HA_SECTION_TRANSITION`).
 - Pages 1–64 are usable layout pages according to the tiers in `layout-catalog.md`.
 - Page 65 is a restricted commercial-offer layout; use it only for an explicit offer or pricing-table request.
-- Page 66 is the mandatory Hello Agency closing slide. Include it unchanged as the final page of every project deck.
+- Page 66 is mandatory and unchanged for a standalone Hello Agency deck. It is optional for an insertable chapter, which must preserve the destination deck's own closing slide.
 - Prioritize useful fields over exhaustive labeling because the design has a practical 500-field autofill ceiling.
+- The text autofill labels on pages 1–8 are intentionally omitted: visual variants share semantic roles and are edited by exact page-local element IDs. This frees 20 redundant fields without changing appearance or editability.
 - Direct image editing by `element_id` is sufficient; image slots do not all need dataset labels.
 - Missing image autofill labels do not imply that nearby text is unimportant. Inspect empty-region shapes visually before classifying them as decorative.
 - Empty-region shapes may also encode functional data, such as the pink duration bars on page 57. Preserve their layer order and edit their position/width as schedule geometry rather than treating them as decorative fills.
+- Page 23 is a repeatable four-item sequence. When content exceeds four items, duplicate the full page and continue the numbering while preserving every badge/text group and the title/separator geometry.
+
+## Semantic contracts
+
+- `CLIENT_OPENER`: client name and optional short subtitle; one per standalone deck.
+- `MAIN_SECTION_DIVIDER`: major chapter boundary; minimal copy and exact two-axis title centering.
+- `SECTION_TRANSITION`: lower-level transition inside a chapter.
+- `KEY_VISUAL`: one- or two-line headline plus dominant image; no body expansion.
+- `CONTENT`: claim, evidence, method, comparison, audience relevance, or detailed explanation.
+
+Choose layouts by semantic contract and capacity, not by apparent empty space. If detailed copy does not fit a content layout at 17 pt body size, split the material or select another layout.
 
 ## Verified identifiers
 

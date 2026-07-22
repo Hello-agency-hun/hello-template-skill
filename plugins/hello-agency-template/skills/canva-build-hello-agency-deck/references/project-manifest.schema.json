@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helloagency.hu/schemas/presentation-project-v2.json",
+  "title": "Hello Agency presentation project state",
+  "type": "object",
+  "required": ["project_id", "mode", "master", "status", "slides", "assets", "transaction"],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["standalone_deck", "insertable_chapter"] },
+    "master": {
+      "type": "object",
+      "required": ["design_id", "compatibility"],
+      "properties": {
+        "design_id": { "const": "DAHP_2UkSqc" },
+        "compatibility": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "status": { "enum": ["preflight", "narrative_approved", "content_draft", "awaiting_content_approval", "content_committed", "visual_draft", "awaiting_visual_approval", "committed", "merged", "cancelled"] },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["purpose", "semantic_type", "layout_id", "selection_rationale", "qa_decision"],
+        "properties": {
+          "purpose": { "type": "string" },
+          "semantic_type": { "enum": ["CLIENT_OPENER", "MAIN_SECTION_DIVIDER", "SECTION_TRANSITION", "KEY_VISUAL", "CONTENT", "CLOSER"] },
+          "layout_id": { "type": "string", "pattern": "^HA_" },
+          "source_page": { "type": "integer", "minimum": 1, "maximum": 66 },
+          "selection_rationale": { "type": "string" },
+          "body_font_pt": { "type": "number", "minimum": 17 },
+          "qa_decision": { "enum": ["keep", "revise", "merge", "remove", "pending"] },
+          "preview_verified": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide", "frame_id", "role", "repeat_allowed", "crop_qa"],
+        "properties": {
+          "slide": { "type": "integer", "minimum": 1 },
+          "frame_id": { "type": "string" },
+          "role": { "type": "string" },
+          "asset_id": { "type": "string" },
+          "source": { "type": "string" },
+          "repeat_allowed": { "type": "boolean" },
+          "crop_qa": { "enum": ["pending", "pass", "fail"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "transaction": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "transaction_id": { "type": ["string", "null"] },
+        "state": { "enum": ["none", "draft", "awaiting_approval", "committed", "cancelled", "merged"] }
+      },
+      "additionalProperties": true
+    },
+    "insertion": { "type": ["object", "null"] }
+  },
+  "additionalProperties": true
+}

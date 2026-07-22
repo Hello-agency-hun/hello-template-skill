@@ -5,7 +5,7 @@ description: Build, populate, edit, and visually QA Hello Agency presentations i
 
 # Build a Hello Agency Canva deck
 
-Create project decks from the AI-ready master while preserving the original layout system. Read [references/template-system.md](references/template-system.md) before editing. Read [references/layout-catalog.md](references/layout-catalog.md) before selecting or copying master pages. Read [references/frame-inventory.md](references/frame-inventory.md) when selecting image-heavy layouts or diagnosing missing fills. Read [references/text-risk-inventory.md](references/text-risk-inventory.md) before editing mixed-format text, long slide titles, highlighted headlines, captions, or dense text cards. Read [references/emphasis-highlights.md](references/emphasis-highlights.md) whenever a project uses master page 17 or 18. Read [references/mood-imagery.md](references/mood-imagery.md) when Phase 2 begins.
+Create project decks from the AI-ready master while preserving the original layout system. Read [references/template-system.md](references/template-system.md), [references/layout-catalog.md](references/layout-catalog.md), and [references/layout-manifest.json](references/layout-manifest.json) before planning or editing. Read [references/capacity-contracts.md](references/capacity-contracts.md) before writing final slide copy. Read [references/frame-inventory.md](references/frame-inventory.md) when selecting image-heavy layouts or diagnosing missing fills. Read [references/text-risk-inventory.md](references/text-risk-inventory.md) before editing mixed-format text, long slide titles, highlighted headlines, captions, or dense text cards. Read [references/emphasis-highlights.md](references/emphasis-highlights.md) whenever a project uses master page 17 or 18. Read [references/mood-imagery.md](references/mood-imagery.md) when Phase 2 begins. Read [references/project-state.md](references/project-state.md) for resumable project state, transaction checkpoints, semantic QA, and insertion workflows.
 
 ## Canonical Canva objects
 
@@ -34,16 +34,20 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 
 ### Phase 1: content deck
 
-1. Convert the brief into a concise narrative, full slide plan, and complete draft copy. State any major content assumptions.
-2. Select the smallest useful set of master pages using `layout-catalog.md`. Pages 1–4 are client openers. Pages 1–64 are reusable content/layout pages according to their catalog tier. Page 65 is a restricted offer layout. Always include page 66 as the final closing slide. The former instruction and sustainability-reference pages are no longer present in V2.
-3. Copy the selected pages plus page 66 from `DAHP_2UkSqc` into a new design, preserving page 66 as the last page. Treat the closing slide as mandatory and normally additional to the requested narrative slide count. Never alter either master while producing a project deck.
-4. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills from the transaction response.
-5. Record each target text element's original regions, formatting hierarchy, position, dimensions, and relationship to neighboring text boxes before editing.
-6. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
-7. Compare post-edit text geometry with the original. Correct overflow, collisions, early line breaks, unresolved placeholders, and hierarchy regressions. On page-17/18-derived layouts, finalize the bold statement first, then fit the existing purple and yellow background shapes to two deliberate single-line emphasis phrases using `emphasis-highlights.md`.
-8. Render and visually inspect every page. At this stage judge narrative, wording, slide order, emphasis, text fit, and layout; seeded image frames may remain as neutral placeholders.
-9. Show the complete content-deck previews or direct Canva link and obtain explicit content approval.
-10. Commit the content transaction only after approval. Return the saved Canva link and treat this version as the content checkpoint.
+1. Run master preflight before writing: verify the master ID, title, page count, compatibility version, page editability, required layout families, image-slot metadata, and connector availability. Use stable `layout_id` values from `layout-manifest.json`; page numbers are source locators only. Record missing or risky capabilities before proceeding.
+2. Choose the delivery mode: `standalone_deck` or `insertable_chapter`. A standalone deck normally uses one client opener and must end with page 66. An insertable chapter may use a main section divider, must not add its own closing slide unless explicitly requested, and must preserve the destination deck's existing closer.
+3. Convert the brief into a narrative plan. For every proposed slide record its purpose, new claim/evidence, semantic type (`CLIENT_OPENER`, `MAIN_SECTION_DIVIDER`, `SECTION_TRANSITION`, `KEY_VISUAL`, or `CONTENT`), chosen `layout_id`, and a one-sentence selection rationale. Mark each page `keep`, `revise`, `merge`, or `remove` during semantic QA.
+4. Apply the opening hierarchy correctly. Pages 1–4 are one semantic client-opener family with light/dark and icon/no-icon visual variants. Pages 5–8 are one semantic main-section-divider family with the same visual variants. Pages 15–16 are lower-level section transitions. Choose light or dark first for deck rhythm, then icon or no icon; do not treat these visual variants as different content layouts or independent autofill schemas.
+5. Draft complete copy against the capacity contract before copying pages. Estimate Hungarian character and line counts, keep normal body copy at 17 pt or above, and split or change layouts when capacity is exceeded. Prefer more slides over smaller type. Never use `KEY_VISUAL` or divider layouts to absorb detailed explanation.
+6. Select the smallest useful set of compatible master pages. Pages 1–64 are reusable according to their catalog tier; page 65 is restricted to explicit offer requests. Add page 66 only for `standalone_deck` or when explicitly requested.
+7. Copy the selected pages from `DAHP_2UkSqc` into a new design. Preserve page 66 as the last page when used. Never alter either master while producing a project deck.
+8. Start a Canva editing transaction on the copy. Build a page-local map of text elements and editable fills and persist the transaction state described in `project-state.md`.
+9. Record each target text element's original regions, formatting hierarchy, position, dimensions, capacity, and relationship to neighboring elements before editing.
+10. Replace all text by exact `element_id`. Preserve rich-text regions and the original hierarchy instead of flattening the whole element to one style.
+11. Compare post-edit text geometry with the original. Correct overflow, collisions, early line breaks, unresolved placeholders, and hierarchy regressions. On page-17/18-derived layouts, finalize the bold statement first, then fit the existing purple and yellow background shapes to two deliberate single-line emphasis phrases using `emphasis-highlights.md`.
+12. Render and visually inspect every changed page. At this stage judge narrative, wording, slide order, emphasis, text fit, and layout function; seeded image frames may remain as neutral placeholders. Build a contact sheet or complete preview set and an issue list.
+13. Show the content-deck QA package and obtain explicit content approval.
+14. Commit the content transaction only after approval. Return the saved Canva link and record this version as the content checkpoint.
 
 ### Phase 2: imagery and visual polish
 
@@ -73,6 +77,8 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 
 - Do not generate or source presentation imagery during Phase 1 unless the user explicitly requests a combined pass.
 - Base the image plan on the approved and saved content deck, not on an early outline that may still change.
+- Before generation, create a deck-wide shot list and asset registry. For every frame record the slide purpose, `layout_id`, frame/element ID, slot role, exact aspect ratio, focal point, required negative space, prompt or source, generation job ID, Canva asset ID, license/source, crop-QA status, and whether repetition is allowed.
+- Treat non-logo image reuse as an error by default. Do not place the same mood asset in multiple visible frames, and avoid visually near-identical compositions across neighboring slides. Official logos and recurring brand assets are documented exceptions.
 - Infer image needs from the written presentation, not from generic moodboard assumptions.
 - Decide image direction slide by slide. A strategy slide, case-study slide, team slide, process slide, and full-bleed opener may require different subjects and compositions.
 - Prefer a user's own relevant image over generation. Use ImageGen to fill gaps or create scenes the user did not provide.
@@ -81,6 +87,7 @@ Before planning or editing a deck, confirm that the current task exposes Canva c
 - Ask a focused follow-up only when generating without clarification could introduce the wrong person, product, location, cultural context, or regulated claim.
 - Do not default to web-sourced images unless the user explicitly requests image search.
 - Treat an explicit request to upload the selected files to the user's Canva account as authorization to place them in Canva Uploads. Do not create a public temporary host for local or private files.
+- Generate to the frame's documented ratio and focal safe zone. After insertion, judge the image in the final frame rather than as a standalone asset; reject crops that cut the subject or collide with text.
 
 ## MCP-invisible frame recovery
 
@@ -104,6 +111,7 @@ The cloud-and-grass artwork is Canva's empty-frame indicator, not meaningful con
 - On V2 master pages 17 and 18, use the ordinary 40 pt bold statement text box for the emphasized message. Finalize its wording, size, position, and wrapping before touching the two background highlights. Then select one compact primary phrase for the purple shape and one compact secondary phrase for the yellow shape; move and resize the existing shapes to the rendered word bounds without inserting replacements. Keep both shapes behind the statement and follow `emphasis-highlights.md`.
 - On V2 master page 49 (`layout=image-cards-3`), each of the three captions is one protected two-region text element. Region 1 is a short title-like bold label; region 2 is the regular descriptive body below it. Replace the regions separately with exact `find_and_replace_text`, never use whole-element `replace_text` or `format_text`, and never leave the `bodytext 1` placeholder. The matching seed alt text declares `caption=bold-title-regular-body|caption-regions=2`.
 - On V2 master page 23, keep the headline above the fixed green separator as a one-line title whenever possible. The hardened baseline is 56 pt with line height 1 in the 1720 px title band; the first numbered row starts at y=319. If replacement copy still wraps across the separator, shorten it or reduce the title modestly. When clearance requires moving the first row, move each outer badge, inner number, and mixed-format text box together; do not move only one component.
+- Treat page 23 as a repeatable four-item sequence, not a hard four-item content limit. When a list has 5–8 items, duplicate the page after the first four items, preserve the complete layout, and continue the visible numbering as `05`–`08`. Continue with `09`–`12` on another duplicate when needed. Keep the repeated page's title contextual but concise, preserve equal row/column spacing, and move each badge, inner number, bold label, and body as one group. Do not squeeze extra items into the original four boxes.
 - Keep card-label patterns intact. If the original has a bold primary line and a regular secondary line, the replacement must keep the same two-level hierarchy.
 - Keep existing font sizes whenever the new copy fits.
 - Prefer left alignment. Allow centered alignment only where the chosen layout already uses it.
@@ -111,6 +119,7 @@ The cloud-and-grass artwork is Canva's empty-frame indicator, not meaningful con
 - Never justify paragraphs.
 - Match exact element IDs when placeholder strings repeat across a page; avoid broad find-and-replace operations that may affect unrelated elements.
 - Autofill labels are optional optimization only. Canva may reject new labels near its dataset ceiling, and editing transactions do not reliably expose existing labels. Resolve text roles from the V2 layout catalog, page-local geometry, region structure, and visible placeholder text; never make successful autofill-label lookup a prerequisite.
+- The client-opener and main-section-divider visual variants deliberately do not need separate autofill labels. Edit their shared semantic roles by exact page-local element IDs after selecting the light/dark and icon/no-icon variant.
 - Before QA, search every used page for unresolved production placeholders such as `bodytext`, `Lorem ipsum`, `click to add`, `Add description`, and `Title`. Replace them region by region unless the brief explicitly requires placeholder content.
 - Do not classify an empty-region `SHAPE` as irrelevant merely because MCP exposes no text. Visually inspect it: the shape may contain a styled headline, highlight, badge, number, or label that requires browser-assisted editing.
 
@@ -124,6 +133,17 @@ After replacement, compare each text box's `top`, `left`, `width`, and `height` 
 4. Move the following text box downward when the layout has sufficient unused space and the original alignment can be retained.
 5. Reduce body size or line height slightly when that produces a cleaner result than moving elements.
 6. Choose a more suitable master layout if the content still does not fit.
+
+Normal body copy must not be reduced below 17 pt. If the content still exceeds the capacity contract at 17 pt, split it across pages or choose a higher-capacity layout. A request for more detail should normally increase the slide count, not reduce readability.
+
+## Semantic layout gates
+
+- `CLIENT_OPENER`: use once at the beginning of a standalone deck. It carries `HELLO <client>` and optional short subtitle only.
+- `MAIN_SECTION_DIVIDER`: pages 5–8; use for major chapter boundaries. Keep the title block geometrically centered in both axes. It is not a content page.
+- `SECTION_TRANSITION`: pages 15–16; use for lower-level transitions within a chapter.
+- `KEY_VISUAL`: use a short one- or two-line headline and a dominant image. Do not add body paragraphs merely because the layout appears sparse. If explanation is needed, follow with a `CONTENT` page.
+- `CONTENT`: use for argument, evidence, method, comparison, audience relevance, research, or detailed explanation. Select by content capacity, image count, source/caveat needs, and comparison structure.
+- A page passes semantic QA when its copy density and image dominance match its declared type. Sparse content is not a defect on a deliberate opener, divider, transition, or key visual.
 
 Do not allow a headline's bottom edge (`top + height`) to reach or pass the next text box's top edge. Preserve the original visual gutter whenever possible. Never accept a slide merely because the editing operation returned `success`.
 
@@ -148,6 +168,9 @@ On V2 master page 57, the month headers and first-column task names are editable
 ## QA checklist
 
 - Confirm every requested operation reports `success`.
+- Confirm every page still matches its declared semantic type. A `KEY_VISUAL` must retain a short headline and dominant image; a divider must remain minimal; a `CONTENT` page must add a distinct claim, proof, or method. Assign `keep`, `revise`, `merge`, or `remove` with a brief reason.
+- Confirm normal body copy is at least 17 pt and within the field's capacity contract. Never mark a page complete solely because Canva auto-fit the text.
+- Confirm repeatable page-23 sequences contain at most four items per page, continue numbering without gaps (`01`–`04`, `05`–`08`, ...), and preserve the same row/column geometry on every duplicate.
 - During Phase 2, confirm no intended image slot remains on `MAHP9ae86Fw` unless the brief intentionally leaves it empty. Seed frames are expected during Phase 1 content review.
 - In the V2 master and untouched V2 copies, confirm every seed fill exposes an `HA_V2|` alt text with a page-local unique slot number. Treat page 50 as `model-visual`, not as a generic mood photo.
 - Inspect representative crops for portrait, landscape, collage, full-bleed, rounded-card, annotated-image, and small-logo frames.
@@ -170,7 +193,10 @@ On V2 master page 57, the month headers and first-column task names are editable
 - Screenshot every page whose headline, body length, mixed formatting, or text-box position changed. Inspect the rendered slide rather than relying only on operation status.
 - Compare high-risk pages side by side with the corresponding master layout: long headlines, image captions, full-bleed copy cards, dense grids, and annotated images.
 - Retrieve a thumbnail for every changed page, not only the first page returned by the editing operation.
-- Keep the transaction open until the user approves; then commit or explicitly cancel it.
+- Produce a complete changed-page preview set or contact sheet and a concise issue list before requesting approval.
+- Keep the transaction open until the user approves; then commit or explicitly cancel it. Never claim `saved`, `complete`, or `merged` while project state is `draft` or `awaiting_approval`.
+- For an inserted chapter, verify the destination position, final page count, page order, and preservation of the destination deck's own closing slide.
+- When a filesystem project manifest exists, run `python scripts/validate_project_state.py <manifest.json>` before declaring the deck final. Resolve every error; warnings require an explicit documented decision.
 
 ## Proven capability
 

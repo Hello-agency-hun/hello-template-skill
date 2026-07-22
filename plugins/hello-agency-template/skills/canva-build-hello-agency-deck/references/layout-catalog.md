@@ -1,6 +1,16 @@
 # AI Ready Master V2 layout catalog
 
-Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66-page V2 master after removal of the former instruction and sustainability-reference pages. After copying pages, identify the source family from content, geometry, and structured image alt text rather than the new project-page number.
+Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66-page V2 master after removal of the former instruction and sustainability-reference pages. After copying pages, identify the source family from content, geometry, stable `layout_id`, and structured image alt text rather than the new project-page number. Machine-readable IDs and capacity metadata live in `layout-manifest.json`.
+
+## Opening hierarchy and visual variants
+
+The first eight pages contain two semantic layouts, not eight independent content layouts.
+
+1. Pages 1–4: `HA_CLIENT_OPENER`. This is the true deck opener and carries `HELLO <client>` plus an optional short subtitle.
+2. Pages 5–8: `HA_MAIN_SECTION_DIVIDER`. This introduces a major chapter. It is lower in hierarchy than the client opener and higher than the ordinary branded transition on pages 15–16.
+3. Pages 15–16: `HA_SECTION_TRANSITION`. This is the lower-level divider used inside a chapter.
+
+For the first two families, select light or dark background first, then icon or no icon as a visual variant. The optional icon is a visual layer, not a new semantic role, and the variants do not require separate autofill fields.
 
 ## Risk tiers
 
@@ -12,16 +22,16 @@ Use this catalog with master `DAHP_2UkSqc`. Page numbers refer to the current 66
 
 | Pages | Layout family | Tier | Main use | Required handling |
 |---|---|---|---|---|
-| 1–4 | Client opener, light/dark, icon/no icon | guarded | `HELLO <client>` cover | Keep `HELLO` static. Fit the client name inside the centered name band; reduce size for long names and recheck subtitle clearance. |
-| 5–8 | Section divider, light/dark, icon/no icon | guarded | Section opening | Center title element exactly at `(960,540)` after every text or typography change. |
+| 1–4 | `HA_CLIENT_OPENER` — client opener; light/dark × icon/no icon | guarded | `HELLO <client>` cover | One semantic layout with four visual variants. Keep `HELLO` static. Fit the client name inside the centered name band; reduce size for long names and recheck subtitle clearance. |
+| 5–8 | `HA_MAIN_SECTION_DIVIDER` — main section divider; light/dark × icon/no icon | guarded | Major chapter opening | One semantic layout with four visual variants. Center title element exactly at `(960,540)` after every text or typography change. Do not use as a detailed content page. |
 | 9–12 | Brief and agenda variants | guarded | Brief, agenda, goals | Preserve columns and numbered-item groups. Move badge, number, label, and description together. |
 | 13–14 | Team grids, 8 or 6 portraits | guarded | Team/capability overview | Image captions contain two rich-text regions. Replace label and descriptor separately. |
-| 15–16 | Strategy section openers | guarded | Branded transition | Preserve static footer wordmark and foreground decorative icon. |
+| 15–16 | `HA_SECTION_TRANSITION` — lower-level section transition | guarded | Branded transition inside a chapter | Preserve static footer wordmark and foreground decorative icon. This is below pages 5–8 in hierarchy. |
 | 17 | Highlighted statement | guarded | Emphasized strategic statement | Finalize the ordinary 40 pt bold statement first, then fit the existing purple short and yellow long background shapes to two intentional single-line phrases. Preserve their lower layer. |
 | 18 | Bold statement plus three numbered principles | guarded | Emphasized statement followed by a three-part argument | Use the same statement/highlight system as page 17. Keep each number circle and text block aligned as one group; distinguish highlight shapes above y=600 from the numbered-circle shapes below. |
 | 19–20 | Four cards | safe | Four themes/workstreams | Preserve card padding; title band is 1720 px. |
 | 21–22 | Six-card model | restricted | Six-part framework | Title/body occupy the left column while six cards surround it. Keep wording compact and screenshot. |
-| 23 | Four-part model | guarded | Discover/define/create/deliver | Four mixed-region blocks; never apply whole-element `format_text`. Keep the 1720 px title one line at the hardened 56 pt baseline above the fixed separator; top row anchor is y=319. |
+| 23 | `HA_NUMBERED_MODEL_4` — repeatable four-part model | guarded | Discover/define/create/deliver or any ordered sequence | Four mixed-region blocks; never apply whole-element `format_text`. Keep the 1720 px title one line at the hardened 56 pt baseline above the fixed separator; top row anchor is y=319. For 5+ items, duplicate the page and continue numbering `05`–`08`, then `09`–`12`; never squeeze extra items into the four boxes. |
 | 24 | Image/text split with highlighted statement | guarded | Evidence plus key statement | Title width 993 px; highlight word lengths must remain comparable. One hero image. |
 | 25 | Four-part model plus two images | guarded | Process plus supporting visuals | Four mixed-region blocks; preserve two right-side image frames. |
 | 26 | Hero image plus four milestones | guarded | Process, chronology, proof points | Title width 1400 px. Keep milestone anchors at y=220, 446.67, 673.33, 900 and move each circle/number/text group together. |
