@@ -1,6 +1,6 @@
 {
   "name": "hello-agency-template",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Build and visually QA Hello Agency Canva presentations from the shared AI-ready master.",
   "author": {
     "name": "Hello Agency",
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Hello Agency Canva Deck",
     "shortDescription": "Build accurate decks from the Hello AI-ready master.",
-    "longDescription": "Creates content-first Hello Agency presentations in Canva, preserves the master layout system, replaces seeded image frames, and performs visual QA before saving.",
+    "longDescription": "Creates content-first Hello Agency presentations in Canva, preserves the master layout system, replaces seeded image frames, and performs visual QA before saving. Canva is a required connector and is authenticated during installation; start a new task after install or upgrade.",
     "developerName": "Hello Agency",
     "category": "Creativity",
     "capabilities": ["Interactive", "Write"],

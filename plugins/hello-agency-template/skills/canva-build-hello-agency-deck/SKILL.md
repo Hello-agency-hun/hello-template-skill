@@ -9,7 +9,7 @@ Create project decks from the AI-ready master while preserving the original layo
 
 ## Canonical Canva objects
 
-- Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. The distributed plugin bundles the Canva connector metadata and requests authentication on install through its marketplace policy. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
+- Runtime prerequisite: use the Canva connector authenticated with a Canva account that can access the shared Hello Agency designs. The distributed plugin declares Canva as a required app and requests authentication on install. Use Codex's bundled browser control and image generation capabilities when the workflow reaches a browser-recovery or generated-imagery step.
 - Original brand template: `EAGz36qlWxA`. Never edit it.
 - AI-ready master V2: `DAHP_2UkSqc` (`Hello Agency – AI Ready Master V2`), currently 66 pages. Use this for new project decks.
 - Shared Canva folder: `FAHQAkWUl2U` (`Hello Agency – AI Masters`), https://www.canva.com/folder/FAHQAkWUl2U. The canonical V2 master is stored here for team-wide discovery.
@@ -20,6 +20,15 @@ Create project decks from the AI-ready master while preserving the original layo
 Treat IDs returned by an editing transaction as session data. Rediscover element IDs after copying pages or changing structure.
 
 At the start of a new installation's first deck task, verify `DAHP_2UkSqc` with `get_design`. If direct lookup fails or the title/page count does not match, list designs in folder `FAHQAkWUl2U`, select the exact title `Hello Agency – AI Ready Master V2`, confirm that it has 66 pages, and use the returned current design ID. Do not substitute the original brand template.
+
+## Canva connector preflight
+
+Before planning or editing a deck, confirm that the current task exposes Canva connector tools such as `canva_get_design` and `canva_start_editing_transaction`.
+
+- If they are present, continue normally.
+- If they are absent, do not claim that Canva editing is impossible or start a browser-only reconstruction. Explain that the current task did not load the plugin's required Canva app. Ask the user to open the Hello Agency plugin in Codex, enable it, complete Canva authentication with the Hello Agency workspace account, and start a new task. If the plugin was just installed or upgraded, restarting Codex before the new task may be required.
+- If Canva is connected but tools remain absent in a new task, ask the user to verify that Apps/Connectors are enabled in Codex settings and that workspace/admin policy permits the Canva connector, then reconnect Canva and start another new task.
+- After recovery, verify access with `get_design` on `DAHP_2UkSqc` before continuing. Do not ask the user to reinstall the standalone skill when the plugin is installed; connector wiring lives in the plugin wrapper, not in `SKILL.md` alone.
 
 ## Workflow
 

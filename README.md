@@ -12,7 +12,7 @@ Suggested prompt:
 
 > Telepítsd a Codex plugint erről a repóról minden szükséges függőségével: https://github.com/Hello-agency-hun/hello-template-skill
 
-Codex will register the `hello-agency` marketplace, install `hello-agency-template`, and request Canva authentication during installation. When Canva asks for authentication, use the account that has access to the `digital@helloagency` Canva workspace. Start a new Codex task after installation so the skill is loaded.
+Codex will register the `hello-agency` marketplace, install `hello-agency-template`, and request Canva authentication during installation. Canva is declared as a required app, so do not skip this connection step. When Canva asks for authentication, use the account that has access to the `digital@helloagency` Canva workspace. Restart Codex if prompted, then start a new task so both the skill and the connector tools are loaded.
 
 CLI fallback:
 
@@ -39,6 +39,16 @@ The normal workflow is content-first: draft and approve the complete text deck, 
 - Browser-assisted recovery and image generation use capabilities bundled with Codex when needed.
 
 Authentication cannot be transferred through Git. Each colleague must authorize Canva once with an account that already has access to the Hello Agency workspace.
+
+## If Canva is unavailable in the current task
+
+The message `Canva connector is not available in this session` usually means the task was opened before installation/authentication completed, the plugin is disabled, or Apps/Connectors are disabled by local or workspace settings.
+
+1. Open **Plugins** in Codex and verify that **Hello Agency Canva Deck** is installed and enabled.
+2. Complete or reconnect Canva authentication with the Hello Agency workspace account.
+3. Verify that Apps/Connectors are enabled in Codex settings and allowed by workspace policy.
+4. Restart Codex, then create a new task. Existing tasks do not reliably acquire newly installed connector tools.
+5. Retry the request; the skill will verify access to the shared AI-ready master before editing.
 
 ## Update
 
