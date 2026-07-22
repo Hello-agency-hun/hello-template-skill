@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-log.schema.json",
+  "title": "Replayable Canva operation batch",
+  "type": "object",
+  "required": ["batch_id", "purpose", "kind", "status", "operations"],
+  "properties": {
+    "batch_id": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["content", "text_fit", "imagery", "structural", "qa"] },
+    "status": { "enum": ["planned", "applied_draft", "awaiting_approval", "committed", "expired", "replayed", "cancelled", "failed"] },
+    "transaction_id": { "type": ["string", "null"] },
+    "replacement_transaction_id": { "type": ["string", "null"] },
+    "preview_urls": { "type": "array", "items": { "type": "string" } },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["order", "operation", "page_id", "element_id", "old_value", "new_value", "status"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "operation": { "type": "string", "minLength": 1 },
+          "page_id": { "type": "string", "minLength": 1 },
+          "element_id": { "type": "string", "minLength": 1 },
+          "old_value": {},
+          "new_value": {},
+          "asset_id": { "type": ["string", "null"] },
+          "precondition": { "type": ["object", "null"] },
+          "status": { "enum": ["planned", "success", "skipped_already_applied", "failed", "conflict"] },
+          "result": { "type": ["object", "null"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

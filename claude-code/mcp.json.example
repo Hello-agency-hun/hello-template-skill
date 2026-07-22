@@ -1,0 +1,18 @@
+{
+  "_comment": "SABLON – nem tolodik be automatikusan. Csak azoknak kell, akik NEM a claude.ai Canva connectort hasznaljak, hanem sajat MCP-szerverrel kotik be a Canvat. Hasznalat: valaszd az egyik canva-blokkot, csereld a helykitolto ertekeket a Canva hivatalos MCP-eleresere (rendszergazdai/sajat beallitas szerint), majd masold a projekt gyokereben levo .mcp.json-ba, VAGY regisztrald a `claude mcp add` paranccsal. A skill a tool-okat `mcp__canva__...` neven varja (get-design, start-editing-transaction, perform-editing-operations, get-assets, commit-editing-transaction, upload-asset-from-url).",
+
+  "mcpServers": {
+    "canva": {
+      "type": "http",
+      "url": "https://PLACEHOLDER-canva-mcp-endpoint/mcp",
+      "_comment_headers": "Ha a remote MCP tokent/headert var, ide keruljon; kulcsot ne commitolj a repoba, hanem kornyezeti valtozobol olvasd.",
+      "headers": {}
+    },
+
+    "_alternativa_stdio_canva": {
+      "_comment": "Ha a Canva MCP-t lokalis parancskent futtatod, ezt a blokkot hasznald `canva` neven a fenti helyett. A parancs/args a Canva hivatalos MCP-csomagja szerint toltendo ki.",
+      "command": "npx",
+      "args": ["-y", "PLACEHOLDER-canva-mcp-package"]
+    }
+  }
+}

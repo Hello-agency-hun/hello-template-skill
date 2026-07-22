@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.1",
+  "master": {
+    "design_id": "DAHP_2UkSqc",
+    "title": "Hello Agency – AI Ready Master V2",
+    "page_count": 66,
+    "compatibility": "2.2",
+    "canvas": { "width": 1920, "height": 1080 },
+    "neutral_seed_asset_id": "MAHP9ae86Fw"
+  },
+  "semantic_types": [
+    "CLIENT_OPENER",
+    "MAIN_SECTION_DIVIDER",
+    "SECTION_TRANSITION",
+    "KEY_VISUAL",
+    "CONTENT",
+    "CLOSER"
+  ],
+  "families": [
+    {
+      "layout_id": "HA_CLIENT_OPENER",
+      "source_pages": [1, 2, 3, 4],
+      "semantic_type": "CLIENT_OPENER",
+      "variants": ["light-icon", "light-no-icon", "dark-icon", "dark-no-icon"],
+      "required_roles": ["hello", "client_name"],
+      "optional_roles": ["subtitle", "icon"],
+      "capacity": { "client_name_max_lines": 2, "subtitle_max_lines": 2, "body_min_pt": 17 },
+      "forbidden": ["body_paragraph", "evidence", "multi-card_content"],
+      "autofill": "direct_element_id"
+    },
+    {
+      "layout_id": "HA_MAIN_SECTION_DIVIDER",
+      "source_pages": [5, 6, 7, 8],
+      "semantic_type": "MAIN_SECTION_DIVIDER",
+      "variants": ["light-icon", "light-no-icon", "dark-icon", "dark-no-icon"],
+      "required_roles": ["title"],
+      "optional_roles": ["subtitle", "icon"],
+      "capacity": { "title_max_lines": 3, "subtitle_max_lines": 2, "body_min_pt": 17 },
+      "geometry": { "title_left": 100, "title_width": 1720, "center_x": 960, "center_y": 540 },
+      "forbidden": ["body_paragraph", "detailed_argument", "evidence_grid"],
+      "autofill": "direct_element_id"
+    },
+    {
+      "layout_id": "HA_BRIEF_AGENDA",
+      "source_pages": [9, 10, 11, 12],
+      "semantic_type": "CONTENT",
+      "capacity": { "body_min_pt": 17 },
+      "use": ["brief", "agenda", "goals"],
+      "qa": ["preserve_columns", "move_numbered_groups_as_units"]
+    },
+    {
+      "layout_id": "HA_TEAM_GRID",
+      "source_pages": [13, 14],
+      "semantic_type": "CONTENT",
+      "variants": ["8-portrait", "6-portrait"],
+      "capacity": { "caption_title_max_lines": 2, "caption_body_max_lines": 2, "body_min_pt": 17 },
+      "qa": ["preserve_two_region_captions"]
+    },
+    {
+      "layout_id": "HA_SECTION_TRANSITION",
+      "source_pages": [15, 16],
+      "semantic_type": "SECTION_TRANSITION",
+      "capacity": { "title_max_lines": 3, "body_min_pt": 17 },
+      "forbidden": ["detailed_body", "evidence"],
+      "qa": ["preserve_footer_wordmark", "preserve_icon_layer"]
+    },
+    {
+      "layout_id": "HA_HIGHLIGHT_STATEMENT",
+      "source_pages": [17, 18],
+      "semantic_type": "CONTENT",
+      "variants": ["statement", "statement-plus-3-principles"],
+      "capacity": { "statement_max_lines": 5, "body_min_pt": 17 },
+      "dependencies": ["purple_highlight_shape", "yellow_highlight_shape"],
+      "qa": ["finalize_text_before_highlights", "keep_highlights_below_text"]
+    },
+    {
+      "layout_id": "HA_CARD_GRID_4",
+      "source_pages": [19, 20],
+      "semantic_type": "CONTENT",
+      "capacity": { "items_per_page": 4, "body_min_pt": 17 }
+    },
+    {
+      "layout_id": "HA_CARD_GRID_6",
+      "source_pages": [21, 22],
+      "semantic_type": "CONTENT",
+      "capacity": { "items_per_page": 6, "body_min_pt": 17 },
+      "risk": "restricted"
+    },
+    {
+      "layout_id": "HA_NUMBERED_MODEL_4",
+      "source_pages": [23],
+      "semantic_type": "CONTENT",
+      "capacity": { "items_per_page": 4, "headline_max_lines": 1, "body_min_pt": 17 },
+      "overflow": { "strategy": "duplicate_page", "numbering": ["01-04", "05-08", "09-12"] },
+      "geometry": { "title_left": 100, "title_width": 1720, "title_font_pt": 56, "first_row_top": 319 },
+      "qa": ["protect_mixed_regions", "move_badge_number_text_as_unit"]
+    },
+    {
+      "layout_id": "HA_CLAIM_PROOF_HERO",
+      "source_pages": [24, 26, 27, 28, 29, 31],
+      "semantic_type": "CONTENT",
+      "use": ["claim-plus-proof", "case-study", "method", "evidence"],
+      "capacity": { "body_min_pt": 17 },
+      "qa": ["respect_image_safe_zone", "preserve_foreground_layers"]
+    },
+    {
+      "layout_id": "HA_HERO_IMAGE_LEFT",
+      "source_pages": [30],
+      "semantic_type": "CONTENT",
+      "use": ["claim-plus-proof", "case-study", "method", "evidence"],
+      "capacity": { "body_min_pt": 17 },
+      "geometry": { "image_left": 100, "image_top": 89, "text_band_left": 972, "body_left": 1117 },
+      "element_roles": {
+        "title": "PBXcbHknCmNwWsKm-LB4tHwVTxBMpYhC0",
+        "body": "PBXcbHknCmNwWsKm-LBvp6CrYyCgxcgK5",
+        "source_or_cta": "PBXcbHknCmNwWsKm-LBDSKwlZGVylWzp9",
+        "hero_image": "PBXcbHknCmNwWsKm-LBtztYPhPCJRBffc"
+      },
+      "qa": ["geometry_overrides_legacy_alt_orientation", "respect_right_text_safe_zone", "preserve_frame_style"]
+    },
+    {
+      "layout_id": "HA_PROCESS_WITH_IMAGES",
+      "source_pages": [25],
+      "semantic_type": "CONTENT",
+      "capacity": { "items_per_page": 4, "images_per_page": 2, "body_min_pt": 17 }
+    },
+    {
+      "layout_id": "HA_EDITORIAL_GRID",
+      "source_pages": [32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 47, 48, 49],
+      "semantic_type": "CONTENT",
+      "use": ["moodboard", "gallery", "campaign_examples", "content_results"],
+      "capacity": { "body_min_pt": 17 },
+      "qa": ["unique_asset_per_visible_frame", "slot_role_match", "crop_review"]
+    },
+    {
+      "layout_id": "HA_FULL_BLEED_MANIFESTO",
+      "source_pages": [40, 41, 42],
+      "semantic_type": "KEY_VISUAL",
+      "capacity": { "headline_max_lines": 2, "body_max_lines": 8, "body_min_pt": 17 },
+      "qa": ["dominant_image", "preserve_copy_card", "no_text_image_collision"]
+    },
+    {
+      "layout_id": "HA_WIDE_KEY_VISUAL",
+      "source_pages": [43, 44],
+      "semantic_type": "KEY_VISUAL",
+      "capacity": { "headline_max_lines": 2, "body_min_pt": 17 },
+      "forbidden": ["long_body", "multi_paragraph_argument"],
+      "qa": ["dominant_image", "safe_zone", "preserve_annotation_layer"]
+    },
+    {
+      "layout_id": "HA_MODEL_EXPLAINER",
+      "source_pages": [50, 51, 52, 53, 54],
+      "semantic_type": "CONTENT",
+      "use": ["model", "competitor_map", "logo_map"],
+      "capacity": { "body_min_pt": 17 },
+      "risk": "restricted"
+    },
+    {
+      "layout_id": "HA_TIMELINE",
+      "source_pages": [55, 56],
+      "semantic_type": "CONTENT",
+      "variants": ["simple", "dated"],
+      "capacity": { "items_per_page": 5, "body_min_pt": 17 }
+    },
+    {
+      "layout_id": "HA_GANTT_16_WEEK",
+      "source_pages": [57],
+      "semantic_type": "CONTENT",
+      "capacity": { "months": 4, "weeks": 16, "body_min_pt": 17 },
+      "risk": "restricted",
+      "qa": ["duration_shapes_align_to_grid", "full_page_preview"]
+    },
+    {
+      "layout_id": "HA_RESEARCH_EVIDENCE_MATRIX",
+      "source_pages": [58],
+      "semantic_type": "CONTENT",
+      "use": ["database-search", "trademark-screening", "research-provenance", "source-log"],
+      "capacity": { "columns": 4, "evidence_rows": 6, "body_min_pt": 17 },
+      "column_roles": ["database", "query", "territory_or_nice_class", "date_or_result"],
+      "element_roles": {
+        "title": "PB5jhdH8w65b6X12-LBMrd4WSD2HtyqBl",
+        "source_date_caveat": "PB5jhdH8w65b6X12-LBTfKGnVYpdG8gSS",
+        "table_prefix": "PB5jhdH8w65b6X12-LBSZ51gYPk3lKV1v-"
+      },
+      "overflow": { "strategy": "duplicate_page", "preserve_headers": true },
+      "qa": ["validate_research_provenance", "preserve_table_geometry", "full_page_preview"]
+    },
+    {
+      "layout_id": "HA_PERFORMANCE",
+      "source_pages": [59, 60, 61, 62, 63, 64],
+      "semantic_type": "CONTENT",
+      "use": ["social-results", "kpi-summary", "performance-overview"],
+      "capacity": { "body_min_pt": 17 },
+      "qa": ["center_metric_stacks", "preserve_overlay_layers"]
+    },
+    {
+      "layout_id": "HA_COMMERCIAL_OFFER",
+      "source_pages": [65],
+      "semantic_type": "CONTENT",
+      "risk": "restricted",
+      "use": ["explicit-pricing-request"]
+    },
+    {
+      "layout_id": "HA_CLOSER",
+      "source_pages": [66],
+      "semantic_type": "CLOSER",
+      "use": ["standalone-deck"],
+      "editable": false
+    }
+  ]
+}
