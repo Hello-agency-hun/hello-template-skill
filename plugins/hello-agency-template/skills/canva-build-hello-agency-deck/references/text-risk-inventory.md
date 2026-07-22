@@ -86,9 +86,10 @@ The schedule is a hybrid object: month and task labels are editable table-cell t
 Visible text can appear as a `SHAPE` with `regions: []`. Do not treat it as decorative or irrelevant without a screenshot.
 
 - Current master V2 pages 17 and 18 both contain the same ordinary editable 40 pt, bold statement text box with matching geometry. Page 18 places it above the three numbered principle groups.
-- Both layouts also contain pink and yellow highlight rectangles exposed by MCP as empty-region shapes. They are not dependencies of the statement text and should not be used as anchors during automated editing.
-- Replace the bold statement through its ordinary text element, preserve its bold/uppercase hierarchy and master geometry, and keep it above the body copy or numbered groups.
-- Do not automatically resize or reposition the two colored highlight rectangles. Leave them untouched for optional manual final placement after copy and layout approval, unless the user explicitly asks for highlight alignment.
+- Both layouts also contain purple and yellow highlight rectangles exposed by MCP as empty-region shapes. They are functional dependencies of the statement layout even though they have no text regions or autofill labels.
+- Replace the bold statement through its ordinary text element, preserve its bold/uppercase hierarchy and master geometry, and keep it above the body copy or numbered groups. Finalize wrapping before moving highlights.
+- Identify the purple short and yellow long shapes by the verified geometry in `emphasis-highlights.md`, then move and resize them behind two intentional single-line phrases. Never stretch one rectangle across a line break.
+- Autofill labeling was tested on 2026-07-22 and rejected because the master is at Canva's field ceiling; resolve these elements by page family, type, position, dimensions, and screenshot instead.
 - Never edit the master with project-specific copy; copy the chosen page into the project deck first.
 
 ## Label coverage clarification

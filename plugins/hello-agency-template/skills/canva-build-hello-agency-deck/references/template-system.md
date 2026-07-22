@@ -33,6 +33,7 @@
 - Fill original Canva frames rather than covering them with new rectangles.
 - Preserve exact position, dimensions, mask, crop behavior, focal framing, corner radius, stroke, rotation, and transparency.
 - Keep original stacking order. Text, labels, badges, numbers, icons, and annotations placed above a frame must remain above the replacement image.
+- Treat the purple and yellow rectangles on pages 17–18 as semantic emphasis layers. Reuse, move, and resize them only after the statement layout is final; keep them directly behind the selected words and below the statement text.
 - Treat the cloud-and-grass artwork as disposable Canva placeholder UI.
 
 ## Editability policy
@@ -53,6 +54,6 @@
 - Shared Canva folder: `FAHQAkWUl2U` (`Hello Agency – AI Masters`), https://www.canva.com/folder/FAHQAkWUl2U
 - Legacy master design: `DAHP9MhUpyU`
 - Neutral seed asset: `MAHP9ae86Fw`
-- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure was re-audited on 2026-07-21.
+- V2 contains 96 editable seed fills with structured `HA_V2|` alt metadata; the current 66-page structure and page-17/18 emphasis-layer geometry were re-audited on 2026-07-22.
 - On a newly installed machine, verify the canonical design by ID first. If unavailable, list the shared folder and resolve the exact 66-page title `Hello Agency – AI Ready Master V2`; never fall back to a similarly named copy without checking its page count.
 - Use `layout-catalog.md` and `frame-inventory.md` as the current page map. The older workspace placeholder manifest uses pre-V2 page numbering and is geometry evidence only.
